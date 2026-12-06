@@ -277,7 +277,7 @@ voting_data |>
 
 #filter out participants who voted in 2020 and do or do not intend to vote in 2024, and summarize their well-being scores for comparison
 
-voting_data |>
+voting_active <- voting_data |>
   pivot_wider(
     names_from = year,
     values_from = voting,
@@ -291,11 +291,10 @@ voting_data |>
     resilience = mean(resilience, na.rm = TRUE),
     lad_change = mean(lad_change, na.rm = TRUE),
     child_better = mean(child_better, na.rm = TRUE)
-  ) |>
-  kable(digits = 2)
+  ) 
 
 
-voting_data |>
+voting_inactivation <- voting_data |>
   pivot_wider(
     names_from = year,
     values_from = voting,
@@ -309,7 +308,11 @@ voting_data |>
     resilience = mean(resilience, na.rm = TRUE),
     lad_change = mean(lad_change, na.rm = TRUE),
     child_better = mean(child_better, na.rm = TRUE)
-  ) |>
+  ) 
+
+bind_rows (voting_active, voting_inactivation) |>
+  mutate(group = c("Voted in 2020 and intend to vote in 2024", "Voted in 2020 and NOT intend to vote in 2024")) |>
+  select(group, everything()) |>
   kable(digits = 2)
 
 ```
@@ -364,9 +367,19 @@ complete_data |>
   theme_minimal()
 
 complete_data |>
+  mutate(
+    ment_health_label_3tier = factor(
+      ment_health_label_3tier,
+      levels = c("Poor", "Fair", "Good or Better")
+    ),
+    child_better_label = factor(
+      child_better_label,
+      levels = c("Very likely", "Somewhat likely", "Somewhat unlikely", "Very unlikely")
+    )
+  ) |>
   ggplot(aes(
     x = ment_health_label_3tier,
-    fill = child_better_label,
+    fill = child_better_label
   )) +
   geom_bar(position = "dodge") +
   scale_fill_brewer(palette = "Paired") +
@@ -379,5 +392,6 @@ complete_data |>
   theme_minimal()
 
 # I will also want to reorder so it moves from poor to fair to good or better.
+# done~ feel free to change anything if this doesn't look as you intended. 
 ```
 
