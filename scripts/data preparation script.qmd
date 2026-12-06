@@ -31,7 +31,9 @@ data_raw <- import(here("data","NWS24_subset_edst676.csv")) |>
   clean_names()
 
 ###pre-processing
-pattern <- "^\\s*\\((\\d+)\\)\\s*"
+pattern <- "^\\s*\\((\\d+)\\)\\s*" 
+
+# Peer Review (Emmanuel)I like how you used across(), str_match(), and str_remove() to separate response codes from their labels across multiple variables. 
 
 data <- data_raw |>
   mutate(across(-c(age,lad_now,lad_fut),
@@ -84,6 +86,7 @@ complete_data <- complete_data |>
   mutate(
     #life satisfaction (5-25)
     life_sat = sat1_code + sat2_code +sat3_code+sat4_code+sat5_code,
+    # Peer review (Emmanuel): I like how you reverse-coded the negatively worded resilience items before computing the composite score. This helps ensure that all items contribute to the score in the same direction.
     #reverse-code negatively worded resilience items
     res2_rev = 6- res2_code,
     res4_rev = 6- res4_code,
@@ -106,9 +109,10 @@ To facilitate subsequent analyses, we computed three composite scores: life sati
 complete_data <- complete_data |> 
   mutate(
     lad_change = lad_fut - lad_now,
+    # Peer review (Emmanuel): I replaced == with %in% to correctly match multiple response codes and prevent incorrect recoding caused by vector recycling.
     child_better = case_when(
-      child_better_code == 1:2 ~ 1,
-      child_better_code == 3:4 ~ 0
+      child_better_code %in% c(1, 2) ~ 1,
+      child_better_code %in% c(3, 4) ~ 0
       )
     )
 
@@ -154,9 +158,11 @@ ggplot(complete_data, aes(x=racerec_label, y=resilience))+
   labs(
     title = "Resilience by Race/Ethnicity",
     x = "Race/Ethnicity",
-    y = "Reslience Score"
+    y = "Resilience Score"
+    # Peer review (Emmanuel): Corrected the spelling of resilience in the axis label.
   )+
   theme_minimal()
+# Peer review (Emmanuel): The use of coord_flip() makes the longer race and ethnicity labels easier to read and improves the presentation of the boxplot.
 ```
 
 
@@ -194,12 +200,14 @@ complete_data |>
 ###create variable for voting behavior & intention
 complete_data <- complete_data |>
   mutate(
+    # Peer review (Emmanuel): I suggest distinguishing between actual voting behavior in 2020 and voting intention in 2024 when labeling the tables and graphs and interpreting the results.
     voting_2020 = ifelse(vote_2020_code == "4", 0, 1),
     voting_2024 = ifelse(intendvote_2024_code == "4", 0, 1)
     ) 
 
 voting_data <- complete_data |>
   select(id, age, sex_label, racerec_label, educ_label, lad_now, lad_fut, child_better_code, lad_change, child_better, life_sat, resilience, loneliness, pol_party_label, pol_ideology_label, voting_2020, voting_2024) |>
+  # Peer review (Emmanuel): I like how you used pivot_longer() to combine the two voting variables into one column. This makes it easier to compare responses across years without repeating the same code.
   pivot_longer(
     cols = c(voting_2020, voting_2024), 
     names_to = "year",
@@ -348,6 +356,13 @@ complete_data <- complete_data |>
     ment_health_label_3tier = case_when(
       ment_health_label %in% c("Good", "Very good", "Excellent") ~ "Good or Better",
       TRUE ~ ment_health_label
+    ),
+    # Peer review (Emmanuel): I added fct_relevel() to arrange the mental health categories from Poor to Fair to Good or Better, making the visualizations easier to interpret.
+    ment_health_label_3tier = fct_relevel(
+      ment_health_label_3tier,
+      "Poor",
+      "Fair",
+      "Good or Better"
     )
   )
 
