@@ -22,8 +22,12 @@ library(knitr)
 
 ## Why are we loading dplyr, ggplot2, etc separately when we can just load tidyverse? I am loading tidyverse because I need to use fct_relevel(), but let's be sure to simplify this code chunk shortly.
 
+
+
 library(tidyverse)
 ```
+
+#I agree that loading tidyverse makes some of the other packages not necessary to load.-Andre
 
 ```{r read in data, echo=FALSE}
 ###read in the approved data subset
@@ -31,7 +35,7 @@ data_raw <- import(here("data","NWS24_subset_edst676.csv")) |>
   clean_names()
 
 ###pre-processing
-pattern <- "^\\s*\\((\\d+)\\)\\s*"
+pattern <- "^\\s*\\((\\d+)\\)\\s*" #I was curious about what this sequence of symbols was, and upon doing a Google Search I found that it was a Find #function that can help locate portions of your data with the same characters. I learned something new!-Andre 
 
 data <- data_raw |>
   mutate(across(-c(age,lad_now,lad_fut),
@@ -45,6 +49,7 @@ data <- data_raw |>
   mutate(id = row_number()) |>
   relocate(id, .before = age) 
 ```
+
 
 # Data Cleaning
 
@@ -75,7 +80,9 @@ complete_data <- nonmissing_data |>
   drop_na(ends_with("_code"), lad_now, lad_fut, age)
 ```
 
-After recoding non-substantive responses as mssing values, we excluded participants with missing on any of the selected variables. A total of `r nrow(nonmissing_data)-nrow(complete_data)` observations with missing values were removed, resulting in a final sample of `r nrow(complete_data)` observations.
+After recoding non-substantive responses as missing values, we excluded participants with missing on any of the selected variables. A total of `r nrow(nonmissing_data)-nrow(complete_data)` observations with missing values were removed, resulting in a final sample of `r nrow(complete_data)` observations.
+
+#Excellent work recoding and ommitting missing variable points. This allows for cleaner data and makes replication much easier!-Andre
 
 ## 2.  compute composite scores
 
@@ -158,7 +165,7 @@ ggplot(complete_data, aes(x=racerec_label, y=resilience))+
   )+
   theme_minimal()
 ```
-
+#I really like the boxplot! One potential avenue to explore is using the fct_reorder function to sort by Resilience Score? It looks good either way-Andre
 
 ## 2. Wellbeing and Education
 
@@ -352,7 +359,7 @@ complete_data <- complete_data |>
   )
 
 # Super unsure about this labeling, so please feel free to change! If we keep this visualization, in the final report I will do more work around explaining lad_change. E.g. I'll need to note that respondents were asked about change 5 years from now.
-
+#I appreciate the group collaboration when it comes to this deeper level of coding.-Andre
 # This visual needs work, I will simplify the lad_change variable to range from -5 to ~10 for the final project.
 complete_data |>
   ggplot(aes(lad_change)) +
@@ -390,7 +397,7 @@ complete_data |>
     fill = "Belief"
   ) +
   theme_minimal()
-
+#This is a great bar chart! I agree with you that reordering will enhance it further. This one might work fct_reorder()?-Andre
 # I will also want to reorder so it moves from poor to fair to good or better.
 # done~ feel free to change anything if this doesn't look as you intended. 
 ```
