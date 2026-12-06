@@ -8,7 +8,7 @@
 
 <meta name="author" content="Jiawen, Michelle, Sijie">
 
-<title>edst676_final_group_proj_nws</title>
+<title>edst676_final_group_proj_paper</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -76,6 +76,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="data preparation script_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="data preparation script_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="data preparation script_files/libs/bootstrap/bootstrap-a4c3481161d71c3218f3cf551e2d48a3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="data preparation script_files/libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="data preparation script_files/libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 
 
 </head>
@@ -97,9 +99,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#data-visualizations" id="toc-data-visualizations" class="nav-link" data-scroll-target="#data-visualizations">Data visualizations</a>
   <ul class="collapse">
-  <li><a href="#resilience-scores" id="toc-resilience-scores" class="nav-link" data-scroll-target="#resilience-scores">1. Resilience scores</a></li>
-  <li><a href="#wellbeing-and-education" id="toc-wellbeing-and-education" class="nav-link" data-scroll-target="#wellbeing-and-education">2. Wellbeing and Education</a></li>
-  <li><a href="#wellbeing-political-beliefs-and-behaviors" id="toc-wellbeing-political-beliefs-and-behaviors" class="nav-link" data-scroll-target="#wellbeing-political-beliefs-and-behaviors">3. Wellbeing, Political Beliefs and Behaviors</a></li>
+  <li><a href="#wellbeing-and-education" id="toc-wellbeing-and-education" class="nav-link" data-scroll-target="#wellbeing-and-education">1. Wellbeing and Education</a></li>
   <li><a href="#mental-health-and-future-optimism" id="toc-mental-health-and-future-optimism" class="nav-link" data-scroll-target="#mental-health-and-future-optimism">Mental Health and Future Optimism</a>
   <ul class="collapse">
   <li><a href="#preliminary-visualizations" id="toc-preliminary-visualizations" class="nav-link" data-scroll-target="#preliminary-visualizations">Preliminary visualizations</a></li>
@@ -112,7 +112,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">edst676_final_group_proj_nws</h1>
+<h1 class="title">edst676_final_group_proj_paper</h1>
 </div>
 
 
@@ -146,114 +146,90 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="compute-composite-scores" class="level2">
 <h2 class="anchored" data-anchor-id="compute-composite-scores">2. compute composite scores</h2>
-<p>To facilitate subsequent analyses, we computed three composite scores: life satisfaction, resilience, and loneliness. Also, we reverse-coded three negatively worded items in resilience before summation.</p>
+<p>To facilitate subsequent analyses, we computed two composite scores: life satisfaction and resilience. Also, we reverse-coded three negatively worded items in resilience before summation.</p>
 </section>
 <section id="measure-future-prospects" class="level2">
 <h2 class="anchored" data-anchor-id="measure-future-prospects">3. measure future prospects</h2>
-<p>To facilitate subsequent analyses, we also construct two variables to measure positivism towards the future for personal life and societal development, respectively. The <code>lad_change</code> is a continuous variable that measures participant’s own estimation of change in their personal life from now to 5 years later. The range of value is from -9 to 10 and the higher the value, the more positive the participant’s outlook on their future. The <code>child_better</code> is a binary variable that indicates whether the respondent thinks the next generation will have a better life than the current one. The range of value is 0 and 1, with 1 indicating a positive outlook on the next generation’s life.</p>
+<p>We also construct a variable to measure positivism towards the future for personal life and societal development, respectively. The <code>lad_change</code> is a continuous variable that measures participant’s own estimation of change in their personal life from now to 5 years later. The range of value is from -9 to 10 and the higher the value, the more positive the participant’s outlook on their future.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>final_data <span class="ot">&lt;-</span> complete_data <span class="sc">|&gt;</span> </span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id, age, sex_label, racerec_label, educ_label, life_sat, resilience, lad_now, lad_fut, lad_change)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 </section>
 <section id="data-visualizations" class="level1">
 <h1>Data visualizations</h1>
-<section id="resilience-scores" class="level2">
-<h2 class="anchored" data-anchor-id="resilience-scores">1. Resilience scores</h2>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="data-preparation-script_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="data-preparation-script_files/figure-html/unnamed-chunk-4-2.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="data-preparation-script_files/figure-html/unnamed-chunk-4-3.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
 <section id="wellbeing-and-education" class="level2">
-<h2 class="anchored" data-anchor-id="wellbeing-and-education">2. Wellbeing and Education</h2>
+<h2 class="anchored" data-anchor-id="wellbeing-and-education">1. Wellbeing and Education</h2>
 <section id="descriptive-summary-of-wellbeing-variables-by-education-level" class="level5">
 <h5 class="anchored" data-anchor-id="descriptive-summary-of-wellbeing-variables-by-education-level">Descriptive Summary of Wellbeing Variables by Education Level</h5>
 <div class="cell">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 51%">
-<col style="width: 7%">
-<col style="width: 9%">
-<col style="width: 9%">
-<col style="width: 9%">
-<col style="width: 11%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">educ_label</th>
-<th style="text-align: right;">life_sat</th>
-<th style="text-align: right;">resilience</th>
-<th style="text-align: right;">loneliness</th>
-<th style="text-align: right;">lad_change</th>
-<th style="text-align: right;">child_better</th>
+<th colspan="2" data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="3" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Wellbeing
+</div></th>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Education Level</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Number in Sample</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Life Satisfaction</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Resilience</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Ladder Change</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Did not complete high school</td>
-<td style="text-align: right;">14.08</td>
-<td style="text-align: right;">17.40</td>
-<td style="text-align: right;">6.11</td>
-<td style="text-align: right;">2.25</td>
-<td style="text-align: right;">0.74</td>
+<td style="text-align: center;">205</td>
+<td style="text-align: center;">14.08</td>
+<td style="text-align: center;">17.40</td>
+<td style="text-align: center;">2.25</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">High school diplomma or GED</td>
-<td style="text-align: right;">14.95</td>
-<td style="text-align: right;">18.38</td>
-<td style="text-align: right;">5.93</td>
-<td style="text-align: right;">2.21</td>
-<td style="text-align: right;">0.78</td>
+<td style="text-align: center;">765</td>
+<td style="text-align: center;">14.95</td>
+<td style="text-align: center;">18.38</td>
+<td style="text-align: center;">2.21</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Attended college but did not complete a degree</td>
-<td style="text-align: right;">14.67</td>
-<td style="text-align: right;">18.41</td>
-<td style="text-align: right;">6.12</td>
-<td style="text-align: right;">2.53</td>
-<td style="text-align: right;">0.60</td>
+<td style="text-align: center;">625</td>
+<td style="text-align: center;">14.67</td>
+<td style="text-align: center;">18.41</td>
+<td style="text-align: center;">2.53</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Associate degree</td>
-<td style="text-align: right;">15.13</td>
-<td style="text-align: right;">18.75</td>
-<td style="text-align: right;">5.95</td>
-<td style="text-align: right;">1.87</td>
-<td style="text-align: right;">0.76</td>
+<td style="text-align: center;">197</td>
+<td style="text-align: center;">15.13</td>
+<td style="text-align: center;">18.75</td>
+<td style="text-align: center;">1.87</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Bachelor’s degree</td>
-<td style="text-align: right;">16.31</td>
-<td style="text-align: right;">19.03</td>
-<td style="text-align: right;">5.58</td>
-<td style="text-align: right;">1.98</td>
-<td style="text-align: right;">0.71</td>
+<td style="text-align: left;">Bachelor's degree</td>
+<td style="text-align: center;">494</td>
+<td style="text-align: center;">16.31</td>
+<td style="text-align: center;">19.03</td>
+<td style="text-align: center;">1.98</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Post-Bachelor’s degree (e.g., Masters, Doctorate, MD, JD)</td>
-<td style="text-align: right;">17.32</td>
-<td style="text-align: right;">19.22</td>
-<td style="text-align: right;">5.45</td>
-<td style="text-align: right;">1.33</td>
-<td style="text-align: right;">0.63</td>
+<td style="text-align: left;">Post-Bachelor's degree (e.g., Masters, Doctorate, MD, JD)</td>
+<td style="text-align: center;">138</td>
+<td style="text-align: center;">17.32</td>
+<td style="text-align: center;">19.22</td>
+<td style="text-align: center;">1.33</td>
 </tr>
 </tbody>
 </table>
@@ -261,134 +237,59 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section>
 </section>
-<section id="wellbeing-political-beliefs-and-behaviors" class="level2">
-<h2 class="anchored" data-anchor-id="wellbeing-political-beliefs-and-behaviors">3. Wellbeing, Political Beliefs and Behaviors</h2>
+<section id="mental-health-and-future-optimism" class="level2">
+<h2 class="anchored" data-anchor-id="mental-health-and-future-optimism">Mental Health and Future Optimism</h2>
+<section id="preliminary-visualizations" class="level3">
+<h3 class="anchored" data-anchor-id="preliminary-visualizations">Preliminary visualizations</h3>
 <div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: left;">year</th>
-<th style="text-align: left;">pol_party_label</th>
-<th style="text-align: right;">voting</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">2020</td>
-<td style="text-align: left;">Democrat</td>
-<td style="text-align: right;">0.78</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2024</td>
-<td style="text-align: left;">Democrat</td>
-<td style="text-align: right;">0.86</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">2020</td>
-<td style="text-align: left;">Republican</td>
-<td style="text-align: right;">0.72</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2024</td>
-<td style="text-align: left;">Republican</td>
-<td style="text-align: right;">0.91</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">2020</td>
-<td style="text-align: left;">Other</td>
-<td style="text-align: right;">0.74</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2024</td>
-<td style="text-align: left;">Other</td>
-<td style="text-align: right;">0.74</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">2020</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: right;">0.45</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2024</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: right;">0.59</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">2020</td>
-<td style="text-align: left;">No affiliation/None</td>
-<td style="text-align: right;">0.23</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2024</td>
-<td style="text-align: left;">No affiliation/None</td>
-<td style="text-align: right;">0.28</td>
-</tr>
-</tbody>
-</table>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># working w lad_change and child_better_label. I'd eventually like to look at this with education</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># ment_health_label needs to be reordered so the labels make sense to readers.</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>complete_data <span class="ot">&lt;-</span> complete_data <span class="sc">|&gt;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">ment_health_label =</span> <span class="fu">fct_relevel</span>(</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>      ment_health_label,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Poor"</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Fair"</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Good"</span>,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Very good"</span>,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Excellent"</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co"># checking this didn't negatively impact dataframe.</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(complete_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "data.frame"</code></pre>
 </div>
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: left;">year</th>
-<th style="text-align: left;">pol_ideology_label</th>
-<th style="text-align: right;">voting</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">2020</td>
-<td style="text-align: left;">Very liberal</td>
-<td style="text-align: right;">0.76</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2024</td>
-<td style="text-align: left;">Very liberal</td>
-<td style="text-align: right;">0.85</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">2020</td>
-<td style="text-align: left;">Very conservative</td>
-<td style="text-align: right;">0.73</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2024</td>
-<td style="text-align: left;">Very conservative</td>
-<td style="text-align: right;">0.85</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">2020</td>
-<td style="text-align: left;">Somewhat liberal</td>
-<td style="text-align: right;">0.64</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2024</td>
-<td style="text-align: left;">Somewhat liberal</td>
-<td style="text-align: right;">0.77</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">2020</td>
-<td style="text-align: left;">Somewhat conservative</td>
-<td style="text-align: right;">0.63</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2024</td>
-<td style="text-align: left;">Somewhat conservative</td>
-<td style="text-align: right;">0.83</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">2020</td>
-<td style="text-align: left;">Moderate</td>
-<td style="text-align: right;">0.46</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2024</td>
-<td style="text-align: left;">Moderate</td>
-<td style="text-align: right;">0.55</td>
-</tr>
-</tbody>
-</table>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Initial visualizations were excessive with the 5 labels for ment_health, going to combine good through excellent to make easier to read visuals.</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>complete_data <span class="ot">&lt;-</span> complete_data <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">ment_health_label_3tier =</span> <span class="fu">case_when</span>(</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>      ment_health_label <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Good"</span>, <span class="st">"Very good"</span>, <span class="st">"Excellent"</span>) <span class="sc">~</span> <span class="st">"Good or Better"</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> ment_health_label</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Super unsure about this labeling, so please feel free to change! If we keep this visualization, in the final report I will do more work around explaining lad_change. E.g. I'll need to note that respondents were asked about change 5 years from now.</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co"># This visual needs work, I will simplify the lad_change variable to range from -5 to ~10 for the final project.</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>complete_data <span class="sc">|&gt;</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(lad_change)) <span class="sc">+</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="fu">aes</span>(<span class="at">fill =</span> ment_health_label_3tier), <span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">"Paired"</span>) <span class="sc">+</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Belief in life improvement by reported mental health"</span>,</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Belief in future positive change"</span>,</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Count"</span>,</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Reported mental health"</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`stat_bin()` using `bins = 30`. Pick better value `binwidth`.</code></pre>
 </div>
 <div class="cell-output-display">
 <div>
@@ -397,6 +298,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </figure>
 </div>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>complete_data <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">ment_health_label_3tier =</span> <span class="fu">factor</span>(</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>      ment_health_label_3tier,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>      <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Poor"</span>, <span class="st">"Fair"</span>, <span class="st">"Good or Better"</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">child_better_label =</span> <span class="fu">factor</span>(</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>      child_better_label,</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>      <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Very likely"</span>, <span class="st">"Somewhat likely"</span>, <span class="st">"Somewhat unlikely"</span>, <span class="st">"Very unlikely"</span>)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> ment_health_label_3tier,</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> child_better_label</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  )) <span class="sc">+</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">"Paired"</span>) <span class="sc">+</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Belief that youth will have a better life than their parents"</span>,</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Reported mental health"</span>,</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Count"</span>,</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Belief"</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -404,146 +329,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </figure>
 </div>
 </div>
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 42%">
-<col style="width: 4%">
-<col style="width: 8%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 12%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">group</th>
-<th style="text-align: right;">n</th>
-<th style="text-align: right;">life_sat</th>
-<th style="text-align: right;">loneliness</th>
-<th style="text-align: right;">resilience</th>
-<th style="text-align: right;">lad_change</th>
-<th style="text-align: right;">child_better</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Voted in 2020 and intend to vote in 2024</td>
-<td style="text-align: right;">1299</td>
-<td style="text-align: right;">15.64</td>
-<td style="text-align: right;">5.78</td>
-<td style="text-align: right;">18.89</td>
-<td style="text-align: right;">2.04</td>
-<td style="text-align: right;">0.73</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Voted in 2020 and NOT intend to vote in 2024</td>
-<td style="text-align: right;">100</td>
-<td style="text-align: right;">15.02</td>
-<td style="text-align: right;">5.91</td>
-<td style="text-align: right;">18.68</td>
-<td style="text-align: right;">2.26</td>
-<td style="text-align: right;">0.65</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
-<section id="mental-health-and-future-optimism" class="level2">
-<h2 class="anchored" data-anchor-id="mental-health-and-future-optimism">Mental Health and Future Optimism</h2>
-<section id="preliminary-visualizations" class="level3">
-<h3 class="anchored" data-anchor-id="preliminary-visualizations">Preliminary visualizations</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># working w lad_change and child_better_label. I'd eventually like to look at this with education</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># ment_health_label needs to be reordered so the labels make sense to readers.</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>complete_data <span class="ot">&lt;-</span> complete_data <span class="sc">|&gt;</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">ment_health_label =</span> <span class="fu">fct_relevel</span>(</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>      ment_health_label,</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Poor"</span>,</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Fair"</span>,</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Good"</span>,</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Very good"</span>,</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Excellent"</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># checking this didn't negatively impact dataframe.</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(complete_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "data.frame"</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Initial visualizations were excessive with the 5 labels for ment_health, going to combine good through excellent to make easier to read visuals.</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>complete_data <span class="ot">&lt;-</span> complete_data <span class="sc">|&gt;</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">ment_health_label_3tier =</span> <span class="fu">case_when</span>(</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>      ment_health_label <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Good"</span>, <span class="st">"Very good"</span>, <span class="st">"Excellent"</span>) <span class="sc">~</span> <span class="st">"Good or Better"</span>,</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> ment_health_label</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Super unsure about this labeling, so please feel free to change! If we keep this visualization, in the final report I will do more work around explaining lad_change. E.g. I'll need to note that respondents were asked about change 5 years from now.</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># This visual needs work, I will simplify the lad_change variable to range from -5 to ~10 for the final project.</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>complete_data <span class="sc">|&gt;</span></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(lad_change)) <span class="sc">+</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="fu">aes</span>(<span class="at">fill =</span> ment_health_label_3tier), <span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">"Paired"</span>) <span class="sc">+</span></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Belief in life improvement by reported mental health"</span>,</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Belief in future positive change"</span>,</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Count"</span>,</span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Reported mental health"</span></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>`stat_bin()` using `bins = 30`. Pick better value `binwidth`.</code></pre>
-</div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="data-preparation-script_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>complete_data <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">ment_health_label_3tier =</span> <span class="fu">factor</span>(</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>      ment_health_label_3tier,</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>      <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Poor"</span>, <span class="st">"Fair"</span>, <span class="st">"Good or Better"</span>)</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">child_better_label =</span> <span class="fu">factor</span>(</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>      child_better_label,</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>      <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Very likely"</span>, <span class="st">"Somewhat likely"</span>, <span class="st">"Somewhat unlikely"</span>, <span class="st">"Very unlikely"</span>)</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> ment_health_label_3tier,</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> child_better_label</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  )) <span class="sc">+</span></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">"Paired"</span>) <span class="sc">+</span></span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Belief that youth will have a better life than their parents"</span>,</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Reported mental health"</span>,</span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Count"</span>,</span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Belief"</span></span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="data-preparation-script_files/figure-html/unnamed-chunk-7-2.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># I will also want to reorder so it moves from poor to fair to good or better.</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># done~ feel free to change anything if this doesn't look as you intended. </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># I will also want to reorder so it moves from poor to fair to good or better.</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># done~ feel free to change anything if this doesn't look as you intended. </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 </section>
