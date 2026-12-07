@@ -1,6 +1,8 @@
 ---
 title: "edst676_final_group_proj_paper"
 author: "Jiawen, Michelle, Sijie"
+abstract: "To-write"
+abstract-title: "Abstract"
 format: 
   html:
     highlight-style: haddock
@@ -111,16 +113,14 @@ final_data <- complete_data |>
   select(id, age, sex_label, racerec_label, educ_label, life_sat, resilience, lad_now, lad_fut, lad_change)
 ```
 
-# Data visualizations
+## Descriptive Summary of Wellbeing Variables by Education Level
 
-## 1. Wellbeing and Education
-
-##### Descriptive Summary of Wellbeing Variables by Education Level
+<!-- Since the means are quite similar across the board, I wonder if reporting SD and range would be meaningful? Up to you all - Michelle -->
 
 ```{r, echo=FALSE}
 educ_order <- c(
   "Did not complete high school",
-  "High school diplomma or GED",
+  "High school diploma or GED",
   "Attended college but did not complete a degree",
   "Associate degree",
   "Bachelor's degree",
@@ -145,81 +145,93 @@ final_data |>
 ```
 
 
-## Mental Health and Future Optimism
-
-### Preliminary visualizations
+##  Education and Life Satisfaction Visualization
 
 ```{r}
-# working w lad_change and child_better_label. I'd eventually like to look at this with education
-
-# ment_health_label needs to be reordered so the labels make sense to readers.
-
-complete_data <- complete_data |>
+final_data |>
   mutate(
-    ment_health_label = fct_relevel(
-      ment_health_label,
-      "Poor",
-      "Fair",
-      "Good",
-      "Very good",
-      "Excellent"
-    )
-  )
-
-# checking this didn't negatively impact dataframe.
-
-class(complete_data)
-
-# Initial visualizations were excessive with the 5 labels for ment_health, going to combine good through excellent to make easier to read visuals.
-
-complete_data <- complete_data |>
-  mutate(
-    ment_health_label_3tier = case_when(
-      ment_health_label %in% c("Good", "Very good", "Excellent") ~ "Good or Better",
-      TRUE ~ ment_health_label
-    )
-  )
-
-# Super unsure about this labeling, so please feel free to change! If we keep this visualization, in the final report I will do more work around explaining lad_change. E.g. I'll need to note that respondents were asked about change 5 years from now.
-
-# This visual needs work, I will simplify the lad_change variable to range from -5 to ~10 for the final project.
-complete_data |>
-  ggplot(aes(lad_change)) +
-  geom_histogram(aes(fill = ment_health_label_3tier), position = "dodge") +
-  scale_fill_brewer(palette = "Paired") +
-  labs(
-    title = "Belief in life improvement by reported mental health",
-    x = "Belief in future positive change",
-    y = "Count",
-    fill = "Reported mental health"
-  ) +
-  theme_minimal()
-
-complete_data |>
-  mutate(
-    ment_health_label_3tier = factor(
-      ment_health_label_3tier,
-      levels = c("Poor", "Fair", "Good or Better")
+    educ_label = fct_recode(
+      educ_label,
+      "No high school diploma" = "Did not complete high school",
+      "High school diploma/GED" = "High school diplomma or GED",
+      "Some college" = "Attended college but did not complete a degree",
+      "Graduate/professional degree" = "Post-Bachelor's degree (e.g., Masters, Doctorate, MD, JD)"
     ),
-    child_better_label = factor(
-      child_better_label,
-      levels = c("Very likely", "Somewhat likely", "Somewhat unlikely", "Very unlikely")
+    educ_label = fct_relevel(
+      educ_label,
+      "No high school diploma",
+      "High school diploma/GED",
+      "Some college",
+      "Associate degree",
+      "Bachelor's degree",
+      "Graduate/professional degree"
     )
   ) |>
-  ggplot(aes(
-    x = ment_health_label_3tier,
-    fill = child_better_label
-  )) +
-  geom_bar(position = "dodge") +
-  scale_fill_brewer(palette = "Paired") +
-  labs(
-    title = "Belief that youth will have a better life than their parents",
-    x = "Reported mental health",
-    y = "Count",
-    fill = "Belief"
+  ggplot(aes(educ_label, life_sat, fill = educ_label)) +
+  geom_violin(
+    alpha = 0.8,
+    trim = FALSE
   ) +
-  theme_minimal()
+  geom_boxplot(
+    width = 0.12,
+    alpha = 0.8,
+    outlier.shape = NA
+  ) +
+  scale_fill_brewer(palette = "Accent") +
+  theme_test() +
+  labs(
+    x = "Educational Attainment",
+    y = "Life Satisfaction Score",
+    title = "Life Satisfaction by Educational Attainment",
+    fill = "Education"
+  ) +
+coord_flip()
 
-# I will also want to reorder so it moves from poor to fair to good or better.
-# done~ feel free to change anything if this doesn't look as you intended. 
+
 ```
+
+## Education and Resilience Visualization
+```{r}
+final_data |>
+  mutate(
+    educ_label = fct_recode(
+      educ_label,
+      "No high school diploma" = "Did not complete high school",
+      "High school diploma/GED" = "High school diplomma or GED",
+      "Some college" = "Attended college but did not complete a degree",
+      "Graduate/professional degree" = "Post-Bachelor's degree (e.g., Masters, Doctorate, MD, JD)"
+    ),
+    educ_label = fct_relevel(
+      educ_label,
+      "No high school diploma",
+      "High school diploma/GED",
+      "Some college",
+      "Associate degree",
+      "Bachelor's degree",
+      "Graduate/professional degree"
+    )
+  ) |>
+  ggplot(aes(educ_label, resilience, fill = educ_label)) +
+  geom_violin(
+    alpha = 0.8,
+    trim = FALSE
+  ) +
+  geom_boxplot(
+    width = 0.12,
+    alpha = 0.8,
+    outlier.shape = NA
+  ) +
+  scale_fill_brewer(palette = "Accent") +
+  theme_test() +
+  labs(
+    x = "Educational Attainment",
+    y = "Resilience Score",
+    title = "Self-Reported Resilience by Educational Attainment",
+    fill = "Education"
+  ) +
+coord_flip()
+
+```
+
+
+
