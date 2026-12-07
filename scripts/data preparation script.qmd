@@ -1,6 +1,8 @@
 ---
 title: "edst676_final_group_proj_paper"
 author: "Jiawen, Michelle, Sijie"
+abstract: "To-write"
+abstract-title: "Abstract"
 format: 
   html:
     highlight-style: haddock
@@ -16,6 +18,7 @@ library(rio)
 library(janitor)
 library(knitr)
 library(tidyverse)
+library(kableExtra)
 ```
 
 ```{r read in data, echo=FALSE}
@@ -88,7 +91,7 @@ complete_data <- complete_data |>
 summary(complete_data |> select(life_sat, resilience))
 ```
 
-To facilitate subsequent analyses, we computed three composite scores: life satisfaction, resilience, and loneliness. Also, we reverse-coded three negatively worded items in resilience before summation.
+To facilitate subsequent analyses, we computed two composite scores: life satisfaction and resilience. Also, we reverse-coded three negatively worded items in resilience before summation.
 
 ## 3. measure future prospects
 
@@ -104,6 +107,7 @@ summary(complete_data$lad_change)
 ```
 
 To facilitate subsequent analyses, we also construct two variables to measure positivism towards the future for personal life and societal development, respectively. The `lad_change` is a continuous variable that measures participant's own estimation of change in their personal life from now to 5 years later. The range of value is from `r min(complete_data$lad_change, na.rm = TRUE)` to `r max(complete_data$lad_change, na.rm = TRUE)` and the higher the value, the more positive the participant's outlook on their future.
+We also construct a variable to measure positivism towards the future for personal life and societal development, respectively. The `lad_change` is a continuous variable that measures participant's own estimation of change in their personal life from now to 5 years later. The range of value is from `r min(complete_data$lad_change, na.rm = TRUE)` to `r max(complete_data$lad_change, na.rm = TRUE)` and the higher the value, the more positive the participant's outlook on their future.
 
 ```{r}
 final_data <- complete_data |> 
@@ -148,33 +152,41 @@ ggplot(complete_data, aes(x=racerec_label, y=resilience))+
     y = "Reslience Score"
   )+
   theme_minimal()
+```{r}
+final_data <- complete_data |> 
+  select(id, age, sex_label, racerec_label, educ_label, life_sat, resilience, lad_now, lad_fut, lad_change)
 ```
 
 ## 2. Wellbeing and Education
+## Descriptive Summary of Wellbeing Variables by Education Level
 
-##### Descriptive Summary of Wellbeing Variables by Education Level
+<!-- Since the means are quite similar across the board, I wonder if reporting SD and range would be meaningful? Up to you all - Michelle -->
 
 ```{r, echo=FALSE}
 educ_order <- c(
   "Did not complete high school",
-  "High school diplomma or GED",
+  "High school diploma or GED",
   "Attended college but did not complete a degree",
   "Associate degree",
   "Bachelor's degree",
-  "Post-Bachelor's degree (e.g., Masters, Doctorate, MD, JD)"
+  "Post-Bachelor's degree"
 )
 
-complete_data |>
+final_data |>
   group_by(educ_label) |>
   summarize(
-    life_sat = mean(life_sat, na.rm = TRUE), 
-    resilience = mean(resilience, na.rm = TRUE), 
-    loneliness = mean(loneliness, na.rm = TRUE), 
-    lad_change = mean(lad_change, na.rm = TRUE), 
-    child_better = mean(child_better, na.rm = TRUE)
-    ) |>
+    n = n(),
+    life_sat = mean(life_sat, na.rm = TRUE),
+    resilience = mean(resilience, na.rm = TRUE),
+    lad_change = mean(lad_change, na.rm = TRUE)
+  ) |>
   arrange(match(educ_label, educ_order)) |>
-  kable(digits = 2)
+  kable(
+    digits = 2,
+    col.names = c("Education Level", "Number in Sample", "Life Satisfaction", "Resilience", "Ladder Change"),
+    align = c("l", "c", "c", "c", "c")
+  ) |>
+  add_header_above(c(" " = 2, "Wellbeing" = 3))
 ```
 
 ## 3. Wellbeing, Political Beliefs and Behaviors
@@ -182,127 +194,48 @@ complete_data |>
 ```{r, echo=FALSE, message=FALSE, warning=FALSE}
 ###create variable for voting behavior & intention
 complete_data <- complete_data |>
+##  Education and Life Satisfaction Visualization
+
+```{r}
+final_data |>
   mutate(
-    voting_2020 = ifelse(vote_2020_code == "4", 0, 1),
-    voting_2024 = ifelse(intendvote_2024_code == "4", 0, 1)
-    ) 
-
-voting_data <- complete_data |>
-  select(id, age, sex_label, racerec_label, educ_label, lad_now, lad_fut, child_better_code, lad_change, child_better, life_sat, resilience, loneliness, pol_party_label, pol_ideology_label, voting_2020, voting_2024) |>
-  pivot_longer(
-    cols = c(voting_2020, voting_2024), 
-    names_to = "year",
-    names_prefix = "voting_",
-    values_to = "voting")
-
-party_order <- c(
-  "Democrat",
-  "Republican",
-  "Other",
-  "Independent",
-  "No affiliation/ None"
-)
-
-voting_party_summary <- voting_data |>
-  group_by(year, pol_party_label) |>
-  summarise(voting = mean(voting, na.rm = TRUE))
-
-voting_party_summary |>
-  arrange(match(pol_party_label, party_order)) |>
-  kable(digits = 2)
-
-ideol_order <- c(
-  "Very liberal",
-  "Very conservative",
-  "Somewhat liberal",
-  "Somewhat conservative",
-  "Moderate"
-)
-
-voting_ideol_summary <- voting_data |>
-  group_by(year, pol_ideology_label) |>
-  summarise(voting = mean(voting, na.rm = TRUE))
-
-voting_ideol_summary |>
-  arrange(match(pol_ideology_label, ideol_order)) |>
-  kable(digits = 2)
-
-
-#use facet_wrap to visualize the relationship between well-being and voting intention by political party affiliation
-
-voting_data |>
-  filter(year == "2024") |>
-  ggplot(aes(x = life_sat, y = voting)) +
-  geom_point(color = "lightblue", 
-             alpha = 0.5) +
-  geom_smooth(method = "lm",
-              se = FALSE,
-              color = "blue") +
-  facet_wrap(~ pol_party_label) +
-  labs(
-    title = "Relationship between Life Satisfaction and Voting Intention by Political Party Affiliation",
-    x = "Life Satisfaction (life_sat)",
-    y = "Voting Intention (0=No, 1=Yes)"
-  ) +
-  theme_minimal() 
-
-
-voting_data |>
-  filter(year == "2024") |>
-  ggplot(aes(x = lad_change, y = voting)) +
-  geom_point(color = "lightblue", 
-             alpha = 0.5) +
-  geom_smooth(method = "lm",
-              se = FALSE,
-              color = "blue") +
-  facet_wrap(~ pol_party_label) +
-  labs(
-    title = "Relationship between Personal Life Prospects and Voting Intention by Political Party Affiliation",
-    x = "Personal Life Prospects (lad_change)",
-    y = "Voting Intention (0=No, 1=Yes)"
-  ) +
-  theme_minimal()
-
-
-#filter out participants who voted in 2020 and do or do not intend to vote in 2024, and summarize their well-being scores for comparison
-
-voting_active <- voting_data |>
-  pivot_wider(
-    names_from = year,
-    values_from = voting,
-    names_prefix = "voting_"
+    educ_label = fct_recode(
+      educ_label,
+      "No high school diploma" = "Did not complete high school",
+      "High school diploma/GED" = "High school diplomma or GED",
+      "Some college" = "Attended college but did not complete a degree",
+      "Graduate/professional degree" = "Post-Bachelor's degree (e.g., Masters, Doctorate, MD, JD)"
+    ),
+    educ_label = fct_relevel(
+      educ_label,
+      "No high school diploma",
+      "High school diploma/GED",
+      "Some college",
+      "Associate degree",
+      "Bachelor's degree",
+      "Graduate/professional degree"
+    )
   ) |>
-  filter(voting_2020 == 1, voting_2024 == 1) |>
-  summarize(
-    n = n(),
-    life_sat = mean(life_sat, na.rm = TRUE),
-    loneliness = mean(loneliness, na.rm = TRUE),
-    resilience = mean(resilience, na.rm = TRUE),
-    lad_change = mean(lad_change, na.rm = TRUE),
-    child_better = mean(child_better, na.rm = TRUE)
-  ) 
+  ggplot(aes(educ_label, life_sat, fill = educ_label)) +
+  geom_violin(
+    alpha = 0.8,
+    trim = FALSE
+  ) +
+  geom_boxplot(
+    width = 0.12,
+    alpha = 0.8,
+    outlier.shape = NA
+  ) +
+  scale_fill_brewer(palette = "Accent") +
+  theme_test() +
+  labs(
+    x = "Educational Attainment",
+    y = "Life Satisfaction Score",
+    title = "Life Satisfaction by Educational Attainment",
+    fill = "Education"
+  ) +
+coord_flip()
 
-
-voting_inactivation <- voting_data |>
-  pivot_wider(
-    names_from = year,
-    values_from = voting,
-    names_prefix = "voting_"
-  ) |>
-  filter(voting_2020 == 1, voting_2024 == 0) |>
-  summarize(
-    n = n(),
-    life_sat = mean(life_sat, na.rm = TRUE),
-    loneliness = mean(loneliness, na.rm = TRUE),
-    resilience = mean(resilience, na.rm = TRUE),
-    lad_change = mean(lad_change, na.rm = TRUE),
-    child_better = mean(child_better, na.rm = TRUE)
-  ) 
-
-bind_rows (voting_active, voting_inactivation) |>
-  mutate(group = c("Voted in 2020 and intend to vote in 2024", "Voted in 2020 and NOT intend to vote in 2024")) |>
-  select(group, everything()) |>
-  kable(digits = 2)
 
 ```
 
@@ -310,77 +243,48 @@ bind_rows (voting_active, voting_inactivation) |>
 
 ### Preliminary visualizations
 
+## Education and Resilience Visualization
 ```{r}
-# working w lad_change and child_better_label. I'd eventually like to look at this with education
-
-# ment_health_label needs to be reordered so the labels make sense to readers.
-
-complete_data <- complete_data |>
+final_data |>
   mutate(
-    ment_health_label = fct_relevel(
-      ment_health_label,
-      "Poor",
-      "Fair",
-      "Good",
-      "Very good",
-      "Excellent"
-    )
-  )
-
-# checking this didn't negatively impact dataframe.
-
-class(complete_data)
-
-# Initial visualizations were excessive with the 5 labels for ment_health, going to combine good through excellent to make easier to read visuals.
-
-complete_data <- complete_data |>
-  mutate(
-    ment_health_label_3tier = case_when(
-      ment_health_label %in% c("Good", "Very good", "Excellent") ~ "Good or Better",
-      TRUE ~ ment_health_label
-    )
-  )
-
-# Super unsure about this labeling, so please feel free to change! If we keep this visualization, in the final report I will do more work around explaining lad_change. E.g. I'll need to note that respondents were asked about change 5 years from now.
-
-# This visual needs work, I will simplify the lad_change variable to range from -5 to ~10 for the final project.
-complete_data |>
-  ggplot(aes(lad_change)) +
-  geom_histogram(aes(fill = ment_health_label_3tier), position = "dodge") +
-  scale_fill_brewer(palette = "Paired") +
-  labs(
-    title = "Belief in life improvement by reported mental health",
-    x = "Belief in future positive change",
-    y = "Count",
-    fill = "Reported mental health"
-  ) +
-  theme_minimal()
-
-complete_data |>
-  mutate(
-    ment_health_label_3tier = factor(
-      ment_health_label_3tier,
-      levels = c("Poor", "Fair", "Good or Better")
+    educ_label = fct_recode(
+      educ_label,
+      "No high school diploma" = "Did not complete high school",
+      "High school diploma/GED" = "High school diplomma or GED",
+      "Some college" = "Attended college but did not complete a degree",
+      "Graduate/professional degree" = "Post-Bachelor's degree (e.g., Masters, Doctorate, MD, JD)"
     ),
-    child_better_label = factor(
-      child_better_label,
-      levels = c("Very likely", "Somewhat likely", "Somewhat unlikely", "Very unlikely")
+    educ_label = fct_relevel(
+      educ_label,
+      "No high school diploma",
+      "High school diploma/GED",
+      "Some college",
+      "Associate degree",
+      "Bachelor's degree",
+      "Graduate/professional degree"
     )
   ) |>
-  ggplot(aes(
-    x = ment_health_label_3tier,
-    fill = child_better_label
-  )) +
-  geom_bar(position = "dodge") +
-  scale_fill_brewer(palette = "Paired") +
-  labs(
-    title = "Belief that youth will have a better life than their parents",
-    x = "Reported mental health",
-    y = "Count",
-    fill = "Belief"
+  ggplot(aes(educ_label, resilience, fill = educ_label)) +
+  geom_violin(
+    alpha = 0.8,
+    trim = FALSE
   ) +
-  theme_minimal()
+  geom_boxplot(
+    width = 0.12,
+    alpha = 0.8,
+    outlier.shape = NA
+  ) +
+  scale_fill_brewer(palette = "Accent") +
+  theme_test() +
+  labs(
+    x = "Educational Attainment",
+    y = "Resilience Score",
+    title = "Self-Reported Resilience by Educational Attainment",
+    fill = "Education"
+  ) +
+coord_flip()
 
-# I will also want to reorder so it moves from poor to fair to good or better.
-# done~ feel free to change anything if this doesn't look as you intended. 
 ```
+
+
+
