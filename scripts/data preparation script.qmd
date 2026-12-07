@@ -96,7 +96,6 @@ To facilitate subsequent analyses, we computed two composite scores: life satisf
 ## 3. measure future prospects
 
 ```{r, include=FALSE, echo=FALSE}
-
 complete_data <- complete_data |> 
   mutate(
     lad_change = lad_fut - lad_now
@@ -106,8 +105,7 @@ complete_data <- complete_data |>
 summary(complete_data$lad_change)
 ```
 
-To facilitate subsequent analyses, we also construct two variables to measure positivism towards the future for personal life and societal development, respectively. The `lad_change` is a continuous variable that measures participant's own estimation of change in their personal life from now to 5 years later. The range of value is from `r min(complete_data$lad_change, na.rm = TRUE)` to `r max(complete_data$lad_change, na.rm = TRUE)` and the higher the value, the more positive the participant's outlook on their future.
-We also construct a variable to measure positivism towards the future for personal life and societal development, respectively. The `lad_change` is a continuous variable that measures participant's own estimation of change in their personal life from now to 5 years later. The range of value is from `r min(complete_data$lad_change, na.rm = TRUE)` to `r max(complete_data$lad_change, na.rm = TRUE)` and the higher the value, the more positive the participant's outlook on their future.
+To facilitate subsequent analyses, we also construct two variables to measure positivism towards the future for personal life and societal development, respectively. The `lad_change` is a continuous variable that measures participant's own estimation of change in their personal life from now to 5 years later. The range of value is from `r min(complete_data$lad_change, na.rm = TRUE)` to `r max(complete_data$lad_change, na.rm = TRUE)` and the higher the value, the more positive the participant's outlook on their future. We also construct a variable to measure positivism towards the future for personal life and societal development, respectively. The `lad_change` is a continuous variable that measures participant's own estimation of change in their personal life from now to 5 years later. The range of value is from `r min(complete_data$lad_change, na.rm = TRUE)` to `r max(complete_data$lad_change, na.rm = TRUE)` and the higher the value, the more positive the participant's outlook on their future.
 
 ```{r}
 final_data <- complete_data |> 
@@ -116,48 +114,6 @@ final_data <- complete_data |>
 
 # Data visualizations
 
-## 1. Resilience scores
-
-```{r, echo=FALSE}
-#Distribution in general
-ggplot(complete_data, aes(x=resilience))+
-  geom_bar(
-    width = 1,
-    fill = "lightblue"
-  )+
-  labs(
-    title="Distribution of Resilience Scores",
-    x="Resilience Score",
-    y="Frequency"
-  )+
-  theme_minimal()
-
-#Resilience by sex
-ggplot(complete_data, aes(x=sex_label, y=resilience))+
-  geom_boxplot(fill = "lightblue")+
-  labs(
-    title = "Resilience by Sex",
-    x="Sex",
-    y="Resilience Score"
-  )+
-  theme_minimal()
-  
-#Resilience by Race/ethnicity
-ggplot(complete_data, aes(x=racerec_label, y=resilience))+
-  geom_boxplot(fill = "lightblue")+
-  coord_flip()+
-  labs(
-    title = "Resilience by Race/Ethnicity",
-    x = "Race/Ethnicity",
-    y = "Reslience Score"
-  )+
-  theme_minimal()
-```{r}
-final_data <- complete_data |> 
-  select(id, age, sex_label, racerec_label, educ_label, life_sat, resilience, lad_now, lad_fut, lad_change)
-```
-
-## 2. Wellbeing and Education
 ## Descriptive Summary of Wellbeing Variables by Education Level
 
 <!-- Since the means are quite similar across the board, I wonder if reporting SD and range would be meaningful? Up to you all - Michelle -->
@@ -176,28 +132,23 @@ final_data |>
   group_by(educ_label) |>
   summarize(
     n = n(),
-    life_sat = mean(life_sat, na.rm = TRUE),
-    resilience = mean(resilience, na.rm = TRUE),
-    lad_change = mean(lad_change, na.rm = TRUE)
+    life_sat = paste0(round(mean(life_sat, na.rm = TRUE), 2), "(", round(sd(life_sat, na.rm = TRUE), 2), ")"),
+    resilience = paste0(round(mean(resilience, na.rm = TRUE), 2), "(", round(sd(resilience, na.rm = TRUE), 2), ")"),
+    lad_change = paste0(round(mean(lad_change, na.rm = TRUE), 2), "(", round(sd(lad_change, na.rm = TRUE), 2), ")")
   ) |>
   arrange(match(educ_label, educ_order)) |>
   kable(
-    digits = 2,
     col.names = c("Education Level", "Number in Sample", "Life Satisfaction", "Resilience", "Ladder Change"),
     align = c("l", "c", "c", "c", "c")
   ) |>
-  add_header_above(c(" " = 2, "Wellbeing" = 3))
+  add_header_above(c(" " = 2, "Wellbeing: Mean (SD) " = 3))
 ```
 
-## 3. Wellbeing, Political Beliefs and Behaviors
+## Education and well-being variables visualizations
 
 ```{r, echo=FALSE, message=FALSE, warning=FALSE}
-###create variable for voting behavior & intention
-complete_data <- complete_data |>
-##  Education and Life Satisfaction Visualization
-
-```{r}
-final_data |>
+# Change labels
+final_data <- final_data |>
   mutate(
     educ_label = fct_recode(
       educ_label,
@@ -215,7 +166,9 @@ final_data |>
       "Bachelor's degree",
       "Graduate/professional degree"
     )
-  ) |>
+  )
+##  Education and Life Satisfaction Visualization
+final_data |>
   ggplot(aes(educ_label, life_sat, fill = educ_label)) +
   geom_violin(
     alpha = 0.8,
@@ -239,31 +192,10 @@ coord_flip()
 
 ```
 
-## Mental Health and Future Optimism
-
-### Preliminary visualizations
-
 ## Education and Resilience Visualization
+
 ```{r}
 final_data |>
-  mutate(
-    educ_label = fct_recode(
-      educ_label,
-      "No high school diploma" = "Did not complete high school",
-      "High school diploma/GED" = "High school diplomma or GED",
-      "Some college" = "Attended college but did not complete a degree",
-      "Graduate/professional degree" = "Post-Bachelor's degree (e.g., Masters, Doctorate, MD, JD)"
-    ),
-    educ_label = fct_relevel(
-      educ_label,
-      "No high school diploma",
-      "High school diploma/GED",
-      "Some college",
-      "Associate degree",
-      "Bachelor's degree",
-      "Graduate/professional degree"
-    )
-  ) |>
   ggplot(aes(educ_label, resilience, fill = educ_label)) +
   geom_violin(
     alpha = 0.8,
@@ -286,5 +218,73 @@ coord_flip()
 
 ```
 
+## Current and Future Life evaluations by Education
+
+```{r}
+#Reshape the data
+ladder_long <- final_data |> 
+  select(id, educ_label, lad_now, lad_fut) |> 
+  pivot_longer(
+    cols = c(lad_now, lad_fut),
+    names_to = "ladder_type",
+    values_to = "ladder_score"
+  )
+
+#Calculate mean scores
+ladder_summary <- ladder_long |> 
+  group_by(educ_label, ladder_type) |> 
+  summarize(mean_ladder=mean(ladder_score, na.rm = TRUE),
+            .groups = "drop") |> 
+  pivot_wider(
+    names_from = ladder_type,
+    values_from = mean_ladder
+  )
+
+ladder_summary |> 
+  ggplot(aes(y=educ_label))+
+  geom_segment(
+    aes(x=lad_now, xend=lad_fut, yend=educ_label),
+    colour = "grey",
+    linewidth = 1.5
+  )+
+  geom_point(aes(x=lad_now, color="Current"), size = 3)+
+  geom_point(aes(x=lad_fut, color="Future"), size = 3)+
+  scale_color_manual(values = c("Current"="lightblue", "Future"="coral"))+
+  scale_x_continuous(limits = c(2, 10))+
+  labs(
+    title="Current and Future Life Evaluations by Education",
+    x="Mean Life Ladder Score",
+    y="Education Level"
+  )+
+  theme_minimal()
+```
+
+## Future Life Outlook by Education Level
+
+```{r}
+final_data |> 
+  mutate(
+    future_outlook=case_when(
+      lad_change > 0 ~ "Better",
+      lad_change == 0 ~ "Same",
+      lad_change < 0 ~ "Worse"
+    ),
+    future_outlook=factor(future_outlook, levels = c("Better", "Same", "Worse"))
+  ) |> 
+  ggplot(aes(x=educ_label, fill = future_outlook))+
+  geom_bar(position = "fill")+
+  coord_flip()+
+  scale_y_continuous(label=scales::label_percent())+
+  scale_fill_manual(values = c("Better" = "lightblue",
+                               "Same" = "grey",
+                               "Worse" = "coral"))+
+  labs(
+    title = "Future Life Outlook by Education Level",
+    x = "Education Level",
+    y = "Percentage of Respondents",
+    fill = "Future Outlook"
+  )+
+  theme_minimal()
+```
 
 
