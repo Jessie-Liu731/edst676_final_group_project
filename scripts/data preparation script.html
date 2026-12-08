@@ -27,41 +27,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 /* CSS for citations */
 div.csl-bib-body { }
 div.csl-entry {
@@ -113,19 +78,16 @@ div.csl-indent {
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
   <li><a href="#methodology" id="toc-methodology" class="nav-link" data-scroll-target="#methodology">Methodology</a>
   <ul class="collapse">
-  <li><a href="#data-selection-feel-free-to-change-namestructure" id="toc-data-selection-feel-free-to-change-namestructure" class="nav-link" data-scroll-target="#data-selection-feel-free-to-change-namestructure">Data selection (feel free to change name/structure)</a>
+  <li><a href="#data-source-and-sample" id="toc-data-source-and-sample" class="nav-link" data-scroll-target="#data-source-and-sample">Data Source and Sample</a></li>
+  <li><a href="#data-preparation-and-cleaning" id="toc-data-preparation-and-cleaning" class="nav-link" data-scroll-target="#data-preparation-and-cleaning">Data Preparation and Cleaning</a></li>
+  <li><a href="#measures" id="toc-measures" class="nav-link" data-scroll-target="#measures">Measures</a>
   <ul class="collapse">
   <li><a href="#life-satisfaction" id="toc-life-satisfaction" class="nav-link" data-scroll-target="#life-satisfaction">Life Satisfaction</a></li>
   <li><a href="#resilience" id="toc-resilience" class="nav-link" data-scroll-target="#resilience">Resilience</a></li>
-  <li><a href="#whatever-we-decide-to-call-the-ladder-variable" id="toc-whatever-we-decide-to-call-the-ladder-variable" class="nav-link" data-scroll-target="#whatever-we-decide-to-call-the-ladder-variable">(Whatever we decide to call the ladder variable)</a></li>
+  <li><a href="#future-life-outlook" id="toc-future-life-outlook" class="nav-link" data-scroll-target="#future-life-outlook">Future Life Outlook</a></li>
+  <li><a href="#educational-attainment" id="toc-educational-attainment" class="nav-link" data-scroll-target="#educational-attainment">Educational Attainment</a></li>
   </ul></li>
   <li><a href="#data-analysis" id="toc-data-analysis" class="nav-link" data-scroll-target="#data-analysis">Data analysis</a></li>
-  </ul></li>
-  <li><a href="#data-cleaning" id="toc-data-cleaning" class="nav-link" data-scroll-target="#data-cleaning">Data Cleaning</a>
-  <ul class="collapse">
-  <li><a href="#remove-observations-with-non-valid-responses" id="toc-remove-observations-with-non-valid-responses" class="nav-link" data-scroll-target="#remove-observations-with-non-valid-responses">1. Remove observations with non-valid responses</a></li>
-  <li><a href="#compute-composite-scores" id="toc-compute-composite-scores" class="nav-link" data-scroll-target="#compute-composite-scores">2. compute composite scores</a></li>
-  <li><a href="#measure-future-prospects" id="toc-measure-future-prospects" class="nav-link" data-scroll-target="#measure-future-prospects">3. measure future prospects</a></li>
   </ul></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
   <ul class="collapse">
@@ -182,57 +144,46 @@ div.csl-indent {
 <!-- (Do we also need to mention optimism about future (and its relationship with education and resilience) here since there are at least three plots on that) -->
 <p>Accordingly, this exploratory study is guided by the following research question:</p>
 <blockquote class="blockquote">
-<p>What relationship exists between individuals’ education levels, their self-reported resilience, and optimism about their future?</p>
+<p>How are educational attainment, life satisfaction, resilience, and future life outlook related among young adults in the United States?</p>
 </blockquote>
 </section>
 <section id="methodology" class="level1">
 <h1>Methodology</h1>
-<section id="data-selection-feel-free-to-change-namestructure" class="level2">
-<h2 class="anchored" data-anchor-id="data-selection-feel-free-to-change-namestructure">Data selection (feel free to change name/structure)</h2>
+<section id="data-source-and-sample" class="level2">
+<h2 class="anchored" data-anchor-id="data-source-and-sample">Data Source and Sample</h2>
 <p>The present study draws on the most recently available data from the National Wellbeing Survey (NWS), an annual geocoded survey of working age adults in the United States <span class="citation" data-cites="monnatdata monnat2025">(<a href="#ref-monnatdata" role="doc-biblioref">Monnat &amp; Gutin, 2025a</a>; see <a href="#ref-monnat2025" role="doc-biblioref">Monnat &amp; Gutin, 2025b</a> for information on the forthcoming iteration)</span>. A large survey with over 500 variables, the NWS explores well-being across eight overarching domains: Global Life Satisfaction and Psychological Well-Being, Social Relationships and Supports, Health, Health Behaviors, Employment, Income, Demographic Information, and Politics (e.g., political behavior).</p>
-<p>A subset of the 2024 NWS dataset was created to address our research question. The final subset retained 13 of the 17 Global Life Satisfaction and Psychological Well-Being items, described below:</p>
+<p>A subset of the 2024 NWS dataset was created to address our research question. In accordance with the project requirements, we retained less than 50% of the observations from the original dataset by restricting our sample to young adults aged 18 to 34, drawing on the U.S. Census Bureau’s definition of young adulthood <span class="citation" data-cites="vespa">(<a href="#ref-vespa" role="doc-biblioref">Vespa, 2017</a>)</span>. This age range was selected because young adulthood is a period of important educational, occupational, and personal transitions, making it particularly relevant to our research question.</p>
+</section>
+<section id="data-preparation-and-cleaning" class="level2">
+<h2 class="anchored" data-anchor-id="data-preparation-and-cleaning">Data Preparation and Cleaning</h2>
+<p>During data preparation, categorical survey responses were separated into numeric codes and descriptive labels, and a unique identifier was assigned to each respondent. Non-substantive responses were recoded as missing values. We then applied a complete-case approach, excluding respondents with missing values on any of the variables in the initial data subset.</p>
+<p>After recoding non-substantive responses as mssing values, we excluded participants with missing on any of the selected variables. A total of 104 observations with missing values were removed, resulting in a final sample of 2424 observations.</p>
+</section>
+<section id="measures" class="level2">
+<h2 class="anchored" data-anchor-id="measures">Measures</h2>
 <section id="life-satisfaction" class="level3">
 <h3 class="anchored" data-anchor-id="life-satisfaction">Life Satisfaction</h3>
-<!-- ((Briefly describe the 6 items and explain composite score. Could code fold code for the composite scores somewhere around here)) -->
+<p>Life satisfaction was measured using five items assessing respondents’ overall satisfaction with their lives. Responses to the five items were summed to create a composite score ranging from 5 to 25, with higher scores indicating greater life satisfaction.</p>
 </section>
 <section id="resilience" class="level3">
 <h3 class="anchored" data-anchor-id="resilience">Resilience</h3>
-<!-- ((Briefly describe the items and explain composite score)) -->
+<p>Resilience was measured using six items assessing respondents’ perceived ability to recover from stressful or difficult experiences. Three negatively worded items were reverse-coded before all six items were summed. Composite scores ranged from 6 to 30, with higher scores indicating greater self-reported resilience.</p>
 </section>
-<section id="whatever-we-decide-to-call-the-ladder-variable" class="level3">
-<h3 class="anchored" data-anchor-id="whatever-we-decide-to-call-the-ladder-variable">(Whatever we decide to call the ladder variable)</h3>
-<!-- ((Write-up here, creation of lad_change and rationale)) -->
-<p>Demographic variables connected to age, sex, race, and educational attainment were also retained in the subset.</p>
+<section id="future-life-outlook" class="level3">
+<h3 class="anchored" data-anchor-id="future-life-outlook">Future Life Outlook</h3>
+<p>Respondents rated their current lives and their anticipated lives five years from now using two life ladder items. Expected life improvement was calculated by subtracting the current life evaluation from the future life evaluation. Positive scores indicate expected improvement, zero indicates no expected change, and negative scores indicate expected deterioration.</p>
+<p>In our sample, the difference scores ranged from -9 to 10.</p>
+</section>
+<section id="educational-attainment" class="level3">
+<h3 class="anchored" data-anchor-id="educational-attainment">Educational Attainment</h3>
+<p>Educational attainment was categorized into six levels: no high school diploma, high school diploma or GED, some college without a degree, associate degree, bachelor’s degree, and graduate or professional degree. These categories were ordered from the lowest to the highest level of educational attainment.</p>
 <!-- ((If we decide to have a table for the methodology section, this could be a good opportunity to refer to it and just have a table with all the variables in final_data for easy visual access. We can add a description of each variable if needed too.)) -->
-<p>Finally, in accordance with ((this is where we need to write up the fact that we included less than 50% of observations by selecting young adults. For the operationalization of young adults being between 18-34, drawing on Vespa, 2017 <span class="citation" data-cites="vespa">(<a href="#ref-vespa" role="doc-biblioref">Vespa, 2017</a>)</span> US census bureau text on the changing economics and demographics of young adulthood))</p>
 </section>
 </section>
 <section id="data-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="data-analysis">Data analysis</h2>
-<!-- ((Brief description that we did descriptive statistics and exploratory visualizations.)) -->
-<ul>
-<li>List packages used so we can cite. Format in-text however you’d like. <span class="citation" data-cites="R">(<a href="#ref-R" role="doc-biblioref">R Core Team, 2024</a>)</span> <span class="citation" data-cites="tidyverse">(<a href="#ref-tidyverse" role="doc-biblioref">Wickham et al., 2019</a>)</span> <span class="citation" data-cites="here">(<a href="#ref-here" role="doc-biblioref">Müller, 2025</a>)</span> <span class="citation" data-cites="rio">(<a href="#ref-rio" role="doc-biblioref">Chan et al., 2023</a>)</span> ## fun fact our family cat is named Rio so every time I load the package I chuckle <span class="citation" data-cites="knitr">(<a href="#ref-knitr" role="doc-biblioref">Xie, 2024</a>)</span> <span class="citation" data-cites="kableExtra">(<a href="#ref-kableExtra" role="doc-biblioref">Zhu, 2026</a>)</span> # Data Preparation <!-- are we keeping this visible in the final html? --></li>
-</ul>
-</section>
-</section>
-<section id="data-cleaning" class="level1">
-<h1>Data Cleaning</h1>
-<section id="remove-observations-with-non-valid-responses" class="level2">
-<h2 class="anchored" data-anchor-id="remove-observations-with-non-valid-responses">1. Remove observations with non-valid responses</h2>
-<p>After recoding non-substantive responses as mssing values, we excluded participants with missing on any of the selected variables. A total of 104 observations with missing values were removed, resulting in a final sample of 2424 observations.</p>
-</section>
-<section id="compute-composite-scores" class="level2">
-<h2 class="anchored" data-anchor-id="compute-composite-scores">2. compute composite scores</h2>
-<p>To facilitate subsequent analyses, we computed two composite scores: life satisfaction and resilience. Also, we reverse-coded three negatively worded items in resilience before summation.</p>
-</section>
-<section id="measure-future-prospects" class="level2">
-<h2 class="anchored" data-anchor-id="measure-future-prospects">3. measure future prospects</h2>
-<!-- ((need to omit societal development element)) -->
-<p>To facilitate subsequent analyses, we also construct two variables to measure optimism towards the future for personal life and societal development, respectively. The <code>lad_change</code> is a continuous variable that measures participant’s own estimation of change in their personal life from now to 5 years later. The range of value is from -9 to 10 and the higher the value, the more positive the participant’s outlook on their future. We also construct a variable to measure positivism towards the future for personal life and societal development, respectively. The <code>lad_change</code> is a continuous variable that measures participant’s own estimation of change in their personal life from now to 5 years later. The range of value is from -9 to 10 and the higher the value, the more positive the participant’s outlook on their future.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>final_data <span class="ot">&lt;-</span> complete_data <span class="sc">|&gt;</span> </span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id, age, sex_label, racerec_label, educ_label, life_sat, resilience, lad_now, lad_fut, lad_change)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<p>We conducted descriptive analyses and exploratory data visualizations to examine the relationships between educational attainment and well-being. Sample sizes, means, and standard deviations were calculated for each education group. Violin plots with embedded boxplots were used to examine the distributions of life satisfaction and resilience. A dumbbell chart was used to compare mean current and future life evaluations, and a proportional stacked bar chart was used to examine the distribution of future life outlook across education levels. Finally, faceted scatterplots with fitted linear regression lines were used to explore the relationship between resilience and expected life improvement within each education group.</p>
+<p>All data preparation, cleaning, analysis, and visualization were conducted in R <span class="citation" data-cites="R">(<a href="#ref-R" role="doc-biblioref">R Core Team, 2024</a>)</span> using the tidyverse <span class="citation" data-cites="tidyverse">(<a href="#ref-tidyverse" role="doc-biblioref">Wickham et al., 2019</a>)</span>, here <span class="citation" data-cites="here">(<a href="#ref-here" role="doc-biblioref">Müller, 2025</a>)</span>, rio <span class="citation" data-cites="rio">(<a href="#ref-rio" role="doc-biblioref">Chan et al., 2023</a>)</span>, janitor<span class="citation" data-cites="janitor">(<a href="#ref-janitor" role="doc-biblioref">Firke, 2024</a>)</span>, knitr <span class="citation" data-cites="knitr">(<a href="#ref-knitr" role="doc-biblioref">Xie, 2024</a>)</span>, and kableExtra <span class="citation" data-cites="kableExtra">(<a href="#ref-kableExtra" role="doc-biblioref">Zhu, 2026</a>)</span> packages.</p>
 </section>
 </section>
 <section id="results" class="level1">
@@ -376,26 +327,6 @@ Wellbeing: Mean (SD)
 <section id="education-and-resilience-visualization" class="level2">
 <h2 class="anchored" data-anchor-id="education-and-resilience-visualization">Education and Resilience Visualization</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>final_data <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(educ_label, resilience, <span class="at">fill =</span> educ_label)) <span class="sc">+</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_violin</span>(</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.8</span>,</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">trim =</span> <span class="cn">TRUE</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">width =</span> <span class="fl">0.12</span>,</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.8</span>,</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">outlier.shape =</span> <span class="cn">NA</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">"Accent"</span>) <span class="sc">+</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_test</span>() <span class="sc">+</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Educational Attainment"</span>,</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Resilience Score"</span>,</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Self-Reported Resilience by Educational Attainment"</span>,</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Education"</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="fu">coord_flip</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -409,42 +340,6 @@ Wellbeing: Mean (SD)
 <section id="current-and-future-life-evaluations-by-education" class="level2">
 <h2 class="anchored" data-anchor-id="current-and-future-life-evaluations-by-education">Current and Future Life evaluations by Education</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Reshape the data</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>ladder_long <span class="ot">&lt;-</span> final_data <span class="sc">|&gt;</span> </span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id, educ_label, lad_now, lad_fut) <span class="sc">|&gt;</span> </span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">c</span>(lad_now, lad_fut),</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"ladder_type"</span>,</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"ladder_score"</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">#Calculate mean scores</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>ladder_summary <span class="ot">&lt;-</span> ladder_long <span class="sc">|&gt;</span> </span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(educ_label, ladder_type) <span class="sc">|&gt;</span> </span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">mean_ladder=</span><span class="fu">mean</span>(ladder_score, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_from =</span> ladder_type,</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_from =</span> mean_ladder</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>ladder_summary <span class="sc">|&gt;</span> </span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>educ_label))<span class="sc">+</span></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(</span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x=</span>lad_now, <span class="at">xend=</span>lad_fut, <span class="at">yend=</span>educ_label),</span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">"grey"</span>,</span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">1.5</span></span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>  )<span class="sc">+</span></span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x=</span>lad_now, <span class="at">color=</span><span class="st">"Current"</span>), <span class="at">size =</span> <span class="dv">3</span>)<span class="sc">+</span></span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x=</span>lad_fut, <span class="at">color=</span><span class="st">"Future"</span>), <span class="at">size =</span> <span class="dv">3</span>)<span class="sc">+</span></span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Current"</span><span class="ot">=</span><span class="st">"lightblue"</span>, <span class="st">"Future"</span><span class="ot">=</span><span class="st">"coral"</span>))<span class="sc">+</span></span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">10</span>))<span class="sc">+</span></span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">title=</span><span class="st">"Current and Future Life Evaluations by Education"</span>,</span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">x=</span><span class="st">"Mean Life Ladder Score"</span>,</span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">y=</span><span class="st">"Education Level"</span></span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>  )<span class="sc">+</span></span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -458,29 +353,6 @@ Wellbeing: Mean (SD)
 <section id="future-life-outlook-by-education-level" class="level2">
 <h2 class="anchored" data-anchor-id="future-life-outlook-by-education-level">Future Life Outlook by Education Level</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>final_data <span class="sc">|&gt;</span> </span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">future_outlook=</span><span class="fu">case_when</span>(</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>      lad_change <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">~</span> <span class="st">"Better"</span>,</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>      lad_change <span class="sc">==</span> <span class="dv">0</span> <span class="sc">~</span> <span class="st">"Same"</span>,</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>      lad_change <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">~</span> <span class="st">"Worse"</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">future_outlook=</span><span class="fu">factor</span>(future_outlook, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Better"</span>, <span class="st">"Same"</span>, <span class="st">"Worse"</span>))</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>educ_label, <span class="at">fill =</span> future_outlook))<span class="sc">+</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">"fill"</span>)<span class="sc">+</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>()<span class="sc">+</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">label=</span>scales<span class="sc">::</span><span class="fu">label_percent</span>())<span class="sc">+</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Better"</span> <span class="ot">=</span> <span class="st">"lightblue"</span>,</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"Same"</span> <span class="ot">=</span> <span class="st">"grey"</span>,</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"Worse"</span> <span class="ot">=</span> <span class="st">"coral"</span>))<span class="sc">+</span></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Future Life Outlook by Education Level"</span>,</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Education Level"</span>,</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Percentage of Respondents"</span>,</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Future Outlook"</span></span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  )<span class="sc">+</span></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -494,42 +366,6 @@ Wellbeing: Mean (SD)
 <section id="relationship-between-future-prospects-and-resilience-by-education-level" class="level2">
 <h2 class="anchored" data-anchor-id="relationship-between-future-prospects-and-resilience-by-education-level">Relationship between Future Prospects and Resilience by Education Level</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>final_data <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> resilience, <span class="at">y =</span> lad_change)) <span class="sc">+</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">"gray80"</span>) <span class="sc">+</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">width =</span> <span class="fl">0.25</span>, </span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">height =</span> <span class="fl">0.25</span>, </span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.5</span>, </span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">1</span>, </span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"lightblue"</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">"lm"</span>,</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"coral"</span>, </span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"coral"</span>, </span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.15</span>, </span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="dv">1</span></span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> educ_label, <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">labeller =</span> <span class="fu">label_wrap_gen</span>(<span class="at">width =</span> <span class="dv">25</span>)) <span class="sc">+</span></span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Resilience and Future Prospects by Education Level"</span>,</span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Resilience"</span>,</span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Ladder change (future − current)"</span></span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="dv">11</span>) <span class="sc">+</span></span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">strip.background =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">strip.text =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">hjust =</span> <span class="dv">0</span>),</span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>),</span>
-<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>),</span>
-<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.spacing =</span> <span class="fu">unit</span>(<span class="fl">1.2</span>, <span class="st">"lines"</span>),</span>
-<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.line =</span> <span class="fu">element_line</span>(<span class="at">color =</span> <span class="st">"gray60"</span>),</span>
-<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.ticks =</span> <span class="fu">element_line</span>(<span class="at">color =</span> <span class="st">"gray60"</span>)</span>
-<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
-</div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -566,6 +402,9 @@ Chan, C., Leeper, T. J., Becker, J., &amp; Schoch, D. (2023). <em>Rio: A swiss-a
 </div>
 <div id="ref-tekin" class="csl-entry" role="listitem">
 Erduran Tekin, Ö. (2026). The mediating role of psychological resilience in the relationship of adverse childhood experiences with academic achievement. <em>Psychological Reports</em>, <em>129</em>(4), 3142–3164. <a href="https://doi.org/10.1177/00332941241282250">https://doi.org/10.1177/00332941241282250</a>
+</div>
+<div id="ref-janitor" class="csl-entry" role="listitem">
+Firke, S. (2024). <em>Janitor: Simple tools for examining and cleaning dirty data</em>. <a href="https://doi.org/10.32614/CRAN.package.janitor">https://doi.org/10.32614/CRAN.package.janitor</a>
 </div>
 <div id="ref-gallup" class="csl-entry" role="listitem">
 Gallup, &amp; Lumina Foundation. (2023). <em>Education for what?</em> Gallup; Lumina Foundation. <a href="https://www.gallup.com/education/">https://www.gallup.com/education/</a>

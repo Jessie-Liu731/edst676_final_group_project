@@ -5,6 +5,10 @@ abstract: "To-write"
 abstract-title: "Abstract"
 format: 
   html:
+    execute:
+      echo: false
+      warning: false
+      message: false
     highlight-style: haddock
     toc: true
 embed_resources: true
@@ -12,6 +16,15 @@ bibliography: edst676_finalproject_references.bib
 link-citations: true
 csl: apa.csl
 ---
+
+```{r load library}
+library(here)
+library(rio)
+library(janitor)
+library(knitr)
+library(tidyverse)
+library(kableExtra)
+```
 
 # Introduction
 
@@ -25,57 +38,17 @@ One area of interest within the literature is resilience. Existing literature ex
 
 Accordingly, this exploratory study is guided by the following research question: 
 
-> What relationship exists between individuals’ education levels, their self-reported resilience, and optimism about their future? 
+> How are educational attainment, life satisfaction, resilience, and future life outlook related among young adults in the United States? 
 
 # Methodology
 
-## Data selection (feel free to change name/structure)
+## Data Source and Sample
 
 The present study draws on the most recently available data from the National Wellbeing Survey (NWS), an annual geocoded survey of working age adults in the United States [@monnatdata; see @monnat2025 for information on the forthcoming iteration]. A large survey with over 500 variables, the NWS explores well-being across eight overarching domains: Global Life Satisfaction and Psychological Well-Being, Social Relationships and Supports, Health, Health Behaviors, Employment, Income, Demographic Information, and Politics (e.g., political behavior). 
 
-A subset of the 2024 NWS dataset was created to address our research question. The final subset retained 13 of the 17 Global Life Satisfaction and Psychological Well-Being items, described below:
+A subset of the 2024 NWS dataset was created to address our research question. In accordance with the project requirements, we retained less than 50% of the observations from the original dataset by restricting our sample to young adults aged 18 to 34, drawing on the U.S. Census Bureau's definition of young adulthood [@vespa]. This age range was selected because young adulthood is a period of important educational, occupational, and personal transitions, making it particularly relevant to our research question.
 
-### Life Satisfaction
-
-<!-- ((Briefly describe the 6 items and explain composite score. Could code fold code for the composite scores somewhere around here)) -->
-
-### Resilience
-
-<!-- ((Briefly describe the items and explain composite score)) -->
-
-### (Whatever we decide to call the ladder variable)
-<!-- ((Write-up here, creation of lad_change and rationale)) -->
-
-Demographic variables connected to age, sex, race, and educational attainment were also retained in the subset.
-
-<!-- ((If we decide to have a table for the methodology section, this could be a good opportunity to refer to it and just have a table with all the variables in final_data for easy visual access. We can add a description of each variable if needed too.)) -->
-
-Finally, in accordance with ((this is where we need to write up the fact that we included less than 50% of observations by selecting young adults. For the operationalization of young adults being between 18-34, drawing on Vespa, 2017 [@vespa] US census bureau text on the changing economics and demographics of young adulthood))
-
-
-## Data analysis
-
-<!-- ((Brief description that we did descriptive statistics and exploratory visualizations.)) --> + List packages used so we can cite. Format in-text however you'd like.
-[@R]
-[@tidyverse]
-[@here]
-[@rio] ## fun fact our family cat is named Rio so every time I load the package I chuckle
-[@knitr]
-[@kableExtra]
-# Data Preparation 
-<!-- are we keeping this visible in the final html? -->
-
-```{r load library, include=FALSE, message=FALSE, warning=FALSE}
-library(here)
-library(rio)
-library(janitor)
-library(knitr)
-library(tidyverse)
-library(kableExtra)
-```
-
-
-```{r prepare subset of original dataset, echo=FALSE, eval=FALSE}
+```{r prepare subset of original dataset, eval=FALSE, include=FALSE}
 load("data/39493-0001-Data.rda")
 ls()
 data <- da39493.0001 |>
@@ -88,9 +61,7 @@ data_subset <- data |>
 
 export(data_subset, "data/NWS24_subset_edst676.csv")
 ```
-
-
-```{r read in data, echo=FALSE}
+```{r read in data, include=FALSE}
 ###read in the approved data subset
 data_raw <- import(here("data","NWS24_subset_edst676.csv")) |> 
   clean_names()
@@ -111,11 +82,11 @@ data <- data_raw |>
   relocate(id, .before = age) 
 ```
 
-# Data Cleaning
+## Data Preparation and Cleaning
 
-## 1. Remove observations with non-valid responses
+During data preparation, categorical survey responses were separated into numeric codes and descriptive labels, and a unique identifier was assigned to each respondent. Non-substantive responses were recoded as missing values. We then applied a complete-case approach, excluding respondents with missing values on any of the variables in the initial data subset.
 
-```{r, include=FALSE, echo=FALSE}
+```{r, include=FALSE}
 #examine unique values and response frequencies
 lapply(data |> select(ends_with("_code")), unique)
 lapply(data |> select(ends_with("_code")), table, useNA="ifany")
@@ -142,9 +113,17 @@ complete_data <- nonmissing_data |>
 
 After recoding non-substantive responses as mssing values, we excluded participants with missing on any of the selected variables. A total of `r nrow(nonmissing_data)-nrow(complete_data)` observations with missing values were removed, resulting in a final sample of `r nrow(complete_data)` observations.
 
-## 2. compute composite scores
+## Measures
 
-```{r, include=FALSE, echo=FALSE}
+### Life Satisfaction
+
+Life satisfaction was measured using five items assessing respondents' overall satisfaction with their lives. Responses to the five items were summed to create a composite score ranging from 5 to 25, with higher scores indicating greater life satisfaction.
+
+### Resilience
+
+Resilience was measured using six items assessing respondents' perceived ability to recover from stressful or difficult experiences. Three negatively worded items were reverse-coded before all six items were summed. Composite scores ranged from 6 to 30, with higher scores indicating greater self-reported resilience.
+
+```{r, include=FALSE}
 complete_data <- complete_data |> 
   mutate(
     #life satisfaction (5-25)
@@ -160,11 +139,11 @@ complete_data <- complete_data |>
 summary(complete_data |> select(life_sat, resilience))
 ```
 
-To facilitate subsequent analyses, we computed two composite scores: life satisfaction and resilience. Also, we reverse-coded three negatively worded items in resilience before summation.
+### Future Life Outlook
 
-## 3. measure future prospects
+Respondents rated their current lives and their anticipated lives five years from now using two life ladder items. Expected life improvement was calculated by subtracting the current life evaluation from the future life evaluation. Positive scores indicate expected improvement, zero indicates no expected change, and negative scores indicate expected deterioration.
 
-```{r, include=FALSE, echo=FALSE}
+```{r, include=FALSE}
 complete_data <- complete_data |> 
   mutate(
     lad_change = lad_fut - lad_now
@@ -174,21 +153,16 @@ complete_data <- complete_data |>
 summary(complete_data$lad_change)
 ```
 
-<!-- ((need to omit societal development element)) -->
-To facilitate subsequent analyses, we also construct two variables to measure optimism towards the future for personal life and societal development, respectively. The `lad_change` is a continuous variable that measures participant's own estimation of change in their personal life from now to 5 years later. The range of value is from `r min(complete_data$lad_change, na.rm = TRUE)` to `r max(complete_data$lad_change, na.rm = TRUE)` and the higher the value, the more positive the participant's outlook on their future. We also construct a variable to measure positivism towards the future for personal life and societal development, respectively. The `lad_change` is a continuous variable that measures participant's own estimation of change in their personal life from now to 5 years later. The range of value is from `r min(complete_data$lad_change, na.rm = TRUE)` to `r max(complete_data$lad_change, na.rm = TRUE)` and the higher the value, the more positive the participant's outlook on their future.
+In our sample, the difference scores ranged from `r min(complete_data$lad_change, na.rm = TRUE)` to `r max(complete_data$lad_change, na.rm = TRUE)`.
 
-```{r}
+### Educational Attainment
+
+Educational attainment was categorized into six levels: no high school diploma, high school diploma or GED, some college without a degree, associate degree, bachelor's degree, and graduate or professional degree. These categories were ordered from the lowest to the highest level of educational attainment.
+
+```{r, include=FALSE}
 final_data <- complete_data |> 
   select(id, age, sex_label, racerec_label, educ_label, life_sat, resilience, lad_now, lad_fut, lad_change)
-```
 
-# Results
-
-
-## Descriptive Summary of Wellbeing Variables by Education Level
-<!-- There could be a fun/simple opportunity in the writeup to use inline code to report means and SDs -->
-
-```{r, echo=FALSE}
 # Change labels
 final_data <- final_data |>
   mutate(
@@ -209,7 +183,24 @@ final_data <- final_data |>
       "Graduate/ professional degree"
     )
   )
+```
 
+<!-- ((If we decide to have a table for the methodology section, this could be a good opportunity to refer to it and just have a table with all the variables in final_data for easy visual access. We can add a description of each variable if needed too.)) -->
+
+## Data analysis
+
+We conducted descriptive analyses and exploratory data visualizations to examine the relationships between educational attainment and well-being. Sample sizes, means, and standard deviations were calculated for each education group. Violin plots with embedded boxplots were used to examine the distributions of life satisfaction and resilience. A dumbbell chart was used to compare mean current and future life evaluations, and a proportional stacked bar chart was used to examine the distribution of future life outlook across education levels. Finally, faceted scatterplots with fitted linear regression lines were used to explore the relationship between resilience and expected life improvement within each education group.
+
+All data preparation, cleaning, analysis, and visualization were conducted in R [@R] using the tidyverse [@tidyverse], here [@here], rio [@rio], janitor[@janitor], knitr [@knitr], and kableExtra [@kableExtra] packages.
+
+
+# Results
+
+
+## Descriptive Summary of Wellbeing Variables by Education Level
+<!-- There could be a fun/simple opportunity in the writeup to use inline code to report means and SDs -->
+
+```{r}
 shade_rows <- which(ceiling(1:12 / 2) %% 2 == 1)  
 
 final_data |>
@@ -261,7 +252,7 @@ This descriptive table provides a useful overview. However, since group means ca
 
 ## Education and well-being variables visualizations
 
-```{r, echo=FALSE, message=FALSE, warning=FALSE}
+```{r}
 ##  Education and Life Satisfaction Visualization
 final_data |>
   ggplot(aes(educ_label, life_sat, fill = educ_label)) +
