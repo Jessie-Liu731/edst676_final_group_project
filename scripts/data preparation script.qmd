@@ -21,6 +21,22 @@ library(tidyverse)
 library(kableExtra)
 ```
 
+
+```{r prepare subset of original dataset, echo=FALSE, eval=FALSE}
+load("data/39493-0001-Data.rda")
+ls()
+data <- da39493.0001 |>
+  clean_names() |>
+  as_tibble()
+
+data_subset <- data |>
+  select(age, sex, racerec, educ, marstat, sexuality, housing_4, metstat_self, happy, lad_now, lad_fut, child_better, sat1, sat2, sat3, sat4, sat5, hopeful, meaning, res1, res2, res3, res4, res5, res6, lonely_a, lonely_b, lonely_c, relig_attend, volunteer_2, attend_2, social_2, ment_health, pol_party, pol_ideology, vote_2020, intendvote_2024) |>
+  filter(age>=18 & age<=34)
+
+export(data_subset, "data/NWS24_subset_edst676.csv")
+```
+
+
 ```{r read in data, echo=FALSE}
 ###read in the approved data subset
 data_raw <- import(here("data","NWS24_subset_edst676.csv")) |> 
