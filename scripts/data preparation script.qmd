@@ -10,15 +10,16 @@ format:
 embed_resources: true
 bibliography: edst676_finalproject_references.bib
 link-citations: true
+csl: apa.csl
 ---
 
 # Introduction
 
-Postsecondary educational attainment is associated with improvement across several life domains, including physical health, literacy, numeracy, financial outcomes, and reported life satisfaction (Gallup, 2023). 
+Postsecondary educational attainment is associated with improvement across several life domains, including physical health, literacy, numeracy, financial outcomes, and reported life satisfaction [@gallup].
 
-Previous literature has highlighted the importance of psychological well-being, in particular, as a predictive factor of many of these same outcomes (e.g., Huppert, 2009). Despite the similarity across these findings, research examining the association between psychological well-being and educational attainment remains mixed (Oskrochi et al., 2026). This may be attributed in part to the heterogeneous conceptualizations of psychological well-being across the literature. Studies addressing psychological well-being variously examine mental health (e.g., symptoms of depression, anxiety, and distress; Lee & Yang, 2023), subjective well-being (e.g., self-reported life satisfaction and happiness; Araki, 2022), and measures of autonomy, purpose, and self-esteem; Ryff, 2013), rather than adopting a consistent framework of well-being (e.g., Huppert, 2009; Willroth, 2022) 
+Previous literature has highlighted the importance of psychological well-being, in particular, as a predictive factor of many of these same outcomes [e.g., @huppert]. Despite the similarity across these findings, research examining the association between psychological well-being and educational attainment remains mixed [@oskrochi]. This may be attributed in part to the heterogeneous conceptualizations of psychological well-being across the literature. Studies addressing psychological well-being variously examine mental health [e.g., symptoms of depression, anxiety, and distress; @lee], subjective well-being [e.g., self-reported life satisfaction and happiness; @araki], and measures of autonomy, purpose, and self-esteem; [@ryff]), rather than adopting a consistent framework of well-being [e.g., @huppert; @willroth].
 
-One area of interest within the literature is resilience. Existing literature examining resilience and educational attainment prioritize the role of resilience as an avenue towards academic achievement (e.g., Bagdžiūnienė et al., 2025; Kvintová et al., 2026; Tekin, 2024). It is unclear, however, if the reverse has been examined. Could the successful completion of higher education contribute to individuals’ resilience across non-academic domains? 
+One area of interest within the literature is resilience. Existing literature examining resilience and educational attainment prioritize the role of resilience as an avenue towards academic achievement [e.g., @bagdziuniene; @kvintova; @tekin]. It is unclear, however, if the reverse has been examined. Could the successful completion of higher education contribute to individuals’ resilience across non-academic domains? 
 
 Accordingly, this exploratory study is guided by the following research question: 
 
@@ -28,7 +29,7 @@ Accordingly, this exploratory study is guided by the following research question
 
 ## Data selection (feel free to change name/structure)
 
-The present study draws on the most recently available data from the National Wellbeing Survey (NWS), an annual geocoded survey of working age adults in the United States (Monnat et al., 2024. See Monnat et al., 2025 for information on the forthcoming iteration). A large survey with over 500 variables, the NWS explores well-being across eight overarching domains: Global Life Satisfaction and Psychological Well-Being, Social Relationships and Supports, Health, Health Behaviors, Employment, Income, Demographic Information, and Politics (e.g., political behavior). 
+The present study draws on the most recently available data from the National Wellbeing Survey (NWS), an annual geocoded survey of working age adults in the United States [@monnatdata; see @monnat2025 for information on the forthcoming iteration]. A large survey with over 500 variables, the NWS explores well-being across eight overarching domains: Global Life Satisfaction and Psychological Well-Being, Social Relationships and Supports, Health, Health Behaviors, Employment, Income, Demographic Information, and Politics (e.g., political behavior). 
 
 A subset of the 2024 NWS dataset was created to address our research question. The final subset retained 13 of the 17 Global Life Satisfaction and Psychological Well-Being items, described below:
 
@@ -47,13 +48,18 @@ Demographic variables connected to age, sex, race, and educational attainment we
 
 <!-- ((If we decide to have a table for the methodology section, this could be a good opportunity to refer to it and just have a table with all the variables in final_data for easy visual access. We can add a description of each variable if needed too.)) -->
 
-Finally, in accordance with ((this is where we need to write up the fact that we included less than 50% of observations by selecting young adults. For the operationalization of young adults being between 18-34, drawing on Vespa, 2017, US census bureau text on the changing economics and demographics of young adulthood))
+Finally, in accordance with ((this is where we need to write up the fact that we included less than 50% of observations by selecting young adults. For the operationalization of young adults being between 18-34, drawing on Vespa, 2017 [@vespa] US census bureau text on the changing economics and demographics of young adulthood))
 
 
 ## Data analysis
 
-<!-- ((Brief description that we did descriptive statistics and exploratory visualizations.)) -->
-
+<!-- ((Brief description that we did descriptive statistics and exploratory visualizations.)) --> + List packages used so we can cite. Format in-text however you'd like.
+[@R]
+[@tidyverse]
+[@here]
+[@rio] ## fun fact our family cat is named Rio so every time I load the package I chuckle
+[@knitr]
+[@kableExtra]
 # Data Preparation 
 <!-- are we keeping this visible in the final html? -->
 
@@ -178,6 +184,7 @@ final_data <- complete_data |>
 
 
 ## Descriptive Summary of Wellbeing Variables by Education Level
+<!-- There could be a fun/simple opportunity in the writeup to use inline code to report means and SDs -->
 
 ```{r, echo=FALSE}
 # Change labels
@@ -404,7 +411,8 @@ final_data |>
 ((Well that data didn't say much did it? Hmm, what could this mean and why??))
 ((Limitations: smaller sample size, smaller age range and connection to the educational achievement w/i this group))
 
-/newpage
+\newpage
+# References
 
 
 
