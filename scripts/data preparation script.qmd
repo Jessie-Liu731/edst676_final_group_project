@@ -116,37 +116,7 @@ final_data <- complete_data |>
 
 ## Descriptive Summary of Wellbeing Variables by Education Level
 
-<!-- Since the means are quite similar across the board, I wonder if reporting SD and range would be meaningful? Up to you all - Michelle -->
-
 ```{r, echo=FALSE}
-educ_order <- c(
-  "Did not complete high school",
-  "High school diploma or GED",
-  "Attended college but did not complete a degree",
-  "Associate degree",
-  "Bachelor's degree",
-  "Post-Bachelor's degree"
-)
-
-final_data |>
-  group_by(educ_label) |>
-  summarize(
-    n = n(),
-    life_sat = paste0(round(mean(life_sat, na.rm = TRUE), 2), "(", round(sd(life_sat, na.rm = TRUE), 2), ")"),
-    resilience = paste0(round(mean(resilience, na.rm = TRUE), 2), "(", round(sd(resilience, na.rm = TRUE), 2), ")"),
-    lad_change = paste0(round(mean(lad_change, na.rm = TRUE), 2), "(", round(sd(lad_change, na.rm = TRUE), 2), ")")
-  ) |>
-  arrange(match(educ_label, educ_order)) |>
-  kable(
-    col.names = c("Education Level", "Number in Sample", "Life Satisfaction", "Resilience", "Ladder Change"),
-    align = c("l", "c", "c", "c", "c")
-  ) |>
-  add_header_above(c(" " = 2, "Wellbeing: Mean (SD) " = 3))
-```
-
-## Education and well-being variables visualizations
-
-```{r, echo=FALSE, message=FALSE, warning=FALSE}
 # Change labels
 final_data <- final_data |>
   mutate(
@@ -155,7 +125,7 @@ final_data <- final_data |>
       "No high school diploma" = "Did not complete high school",
       "High school diploma/GED" = "High school diplomma or GED",
       "Some college" = "Attended college but did not complete a degree",
-      "Graduate/professional degree" = "Post-Bachelor's degree (e.g., Masters, Doctorate, MD, JD)"
+      "Graduate/ professional degree" = "Post-Bachelor's degree (e.g., Masters, Doctorate, MD, JD)"
     ),
     educ_label = fct_relevel(
       educ_label,
@@ -164,9 +134,51 @@ final_data <- final_data |>
       "Some college",
       "Associate degree",
       "Bachelor's degree",
-      "Graduate/professional degree"
+      "Graduate/ professional degree"
     )
   )
+
+shade_rows <- which(ceiling(1:12 / 2) %% 2 == 1)  
+
+final_data |>
+  group_by(educ_label) |>
+  summarize(
+    n = n(),
+    across(
+      c(life_sat, resilience, lad_change),
+      list(mean = ~ mean(.x, na.rm = TRUE), sd = ~ sd(.x, na.rm = TRUE))
+    )
+  ) |>
+  pivot_longer(
+    cols = -c(educ_label, n),
+    names_to = c(".value", "stat"),
+    names_pattern = "(.*)_(mean|sd)"
+  ) |>
+  mutate(
+    across(
+      c(life_sat, resilience, lad_change),
+      ~ if_else(stat == "sd", paste0("(", sprintf("%.2f", .x), ")"), sprintf("%.2f", .x))
+    ),
+    n = if_else(stat == "sd", "", as.character(n)),
+    educ_label = if_else(stat == "sd", "", educ_label)
+  ) |>
+  select(-stat) |>
+  kable(
+    format = "html",
+    col.names = c("Education Level", "Sample Size", "Life Satisfaction", "Resilience", "Ladder Change"),
+    align = c("l", "c", "c", "c", "c")
+  ) |>
+  kable_styling(bootstrap_options = "basic", full_width = FALSE) |>
+  column_spec(1, extra_css = "white-space: nowrap;") |>
+  row_spec(1:12, extra_css = "box-shadow: none;") |>
+  row_spec(shade_rows, background = "#f2f2f2") |>
+  row_spec(seq(1, 11, by = 2), extra_css = "border-bottom: none;") |>
+  add_header_above(c(" " = 2, "Wellbeing: Mean (SD)" = 3))
+```
+
+## Education and well-being variables visualizations
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
 ##  Education and Life Satisfaction Visualization
 final_data |>
   ggplot(aes(educ_label, life_sat, fill = educ_label)) +
@@ -188,8 +200,6 @@ final_data |>
     fill = "Education"
   ) +
 coord_flip()
-
-
 ```
 
 ## Education and Resilience Visualization
@@ -286,5 +296,47 @@ final_data |>
   )+
   theme_minimal()
 ```
+
+
+## Relationship between Future Prospects and Resilience by Education Level
+
+```{r}
+final_data |>
+  ggplot(aes(x = resilience, y = lad_change)) +
+  geom_hline(yintercept = 0, color = "gray80") +
+  geom_jitter(
+    width = 0.25, 
+    height = 0.25, 
+    alpha = 0.5, 
+    size = 1, 
+    color = "lightblue"
+  ) +
+  geom_smooth(
+    method = "lm",
+    color = "coral", 
+    fill = "coral", 
+    alpha = 0.15, 
+    linewidth = 1
+  ) +
+  facet_wrap(~ educ_label, ncol = 3, labeller = label_wrap_gen(width = 25)) +
+  labs(
+    title = "Resilience and Future Prospects by Education Level",
+    x = "Resilience",
+    y = "Ladder change (future − current)"
+  ) +
+  theme_classic(base_size = 11) +
+  theme(
+    strip.background = element_blank(),
+    strip.text = element_text(face = "bold", hjust = 0),
+    plot.title = element_text(face = "bold"),
+    axis.title = element_text(face = "bold"),
+    panel.spacing = unit(1.2, "lines"),
+    axis.line = element_line(color = "gray60"),
+    axis.ticks = element_line(color = "gray60")
+  )
+```
+
+
+
 
 

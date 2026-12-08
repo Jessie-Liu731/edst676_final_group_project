@@ -104,6 +104,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#education-and-resilience-visualization" id="toc-education-and-resilience-visualization" class="nav-link" data-scroll-target="#education-and-resilience-visualization">Education and Resilience Visualization</a></li>
   <li><a href="#current-and-future-life-evaluations-by-education" id="toc-current-and-future-life-evaluations-by-education" class="nav-link" data-scroll-target="#current-and-future-life-evaluations-by-education">Current and Future Life evaluations by Education</a></li>
   <li><a href="#future-life-outlook-by-education-level" id="toc-future-life-outlook-by-education-level" class="nav-link" data-scroll-target="#future-life-outlook-by-education-level">Future Life Outlook by Education Level</a></li>
+  <li><a href="#relationship-between-future-prospects-and-resilience-by-education-level" id="toc-relationship-between-future-prospects-and-resilience-by-education-level" class="nav-link" data-scroll-target="#relationship-between-future-prospects-and-resilience-by-education-level">Relationship between Future Prospects and Resilience by Education Level</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -167,10 +168,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1>Data visualizations</h1>
 <section id="descriptive-summary-of-wellbeing-variables-by-education-level" class="level2">
 <h2 class="anchored" data-anchor-id="descriptive-summary-of-wellbeing-variables-by-education-level">Descriptive Summary of Wellbeing Variables by Education Level</h2>
-<!-- Since the means are quite similar across the board, I wonder if reporting SD and range would be meaningful? Up to you all - Michelle -->
 <div class="cell">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="table caption-top table-sm table-striped small">
 <colgroup>
 <col style="width: 20%">
 <col style="width: 20%">
@@ -187,7 +187,7 @@ Wellbeing: Mean (SD)
 </tr>
 <tr class="even">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Education Level</th>
-<th style="text-align: center;" data-quarto-table-cell-role="th">Number in Sample</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Sample Size</th>
 <th style="text-align: center;" data-quarto-table-cell-role="th">Life Satisfaction</th>
 <th style="text-align: center;" data-quarto-table-cell-role="th">Resilience</th>
 <th style="text-align: center;" data-quarto-table-cell-role="th">Ladder Change</th>
@@ -195,46 +195,88 @@ Wellbeing: Mean (SD)
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Did not complete high school</td>
-<td style="text-align: center;">205</td>
-<td style="text-align: center;">14.08(4.59)</td>
-<td style="text-align: center;">17.4(4.46)</td>
-<td style="text-align: center;">2.25(2.35)</td>
+<td style="text-align: left; white-space: nowrap; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">No high school diploma</td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">205</td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">14.08</td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">17.40</td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">2.25</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Attended college but did not complete a degree</td>
-<td style="text-align: center;">625</td>
-<td style="text-align: center;">14.67(4.79)</td>
-<td style="text-align: center;">18.41(4.68)</td>
-<td style="text-align: center;">2.53(1.9)</td>
+<td style="text-align: left; white-space: nowrap; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;"></td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;"></td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;">(4.59)</td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;">(4.46)</td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;">(2.35)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Associate degree</td>
-<td style="text-align: center;">197</td>
-<td style="text-align: center;">15.13(4.82)</td>
-<td style="text-align: center;">18.75(4.45)</td>
-<td style="text-align: center;">1.87(2.57)</td>
+<td style="text-align: left; white-space: nowrap; box-shadow: none; border-bottom: none;">High school diploma/GED</td>
+<td style="text-align: center; box-shadow: none; border-bottom: none;">765</td>
+<td style="text-align: center; box-shadow: none; border-bottom: none;">14.95</td>
+<td style="text-align: center; box-shadow: none; border-bottom: none;">18.38</td>
+<td style="text-align: center; box-shadow: none; border-bottom: none;">2.21</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Bachelor's degree</td>
-<td style="text-align: center;">494</td>
-<td style="text-align: center;">16.31(4.82)</td>
-<td style="text-align: center;">19.03(4.82)</td>
-<td style="text-align: center;">1.98(2.06)</td>
+<td style="text-align: left; white-space: nowrap; box-shadow: none;"></td>
+<td style="text-align: center; box-shadow: none;"></td>
+<td style="text-align: center; box-shadow: none;">(4.76)</td>
+<td style="text-align: center; box-shadow: none;">(4.34)</td>
+<td style="text-align: center; box-shadow: none;">(2.52)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">High school diplomma or GED</td>
-<td style="text-align: center;">765</td>
-<td style="text-align: center;">14.95(4.76)</td>
-<td style="text-align: center;">18.38(4.34)</td>
-<td style="text-align: center;">2.21(2.52)</td>
+<td style="text-align: left; white-space: nowrap; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">Some college</td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">625</td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">14.67</td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">18.41</td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">2.53</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Post-Bachelor's degree (e.g., Masters, Doctorate, MD, JD)</td>
-<td style="text-align: center;">138</td>
-<td style="text-align: center;">17.32(4.72)</td>
-<td style="text-align: center;">19.22(4.64)</td>
-<td style="text-align: center;">1.33(1.93)</td>
+<td style="text-align: left; white-space: nowrap; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;"></td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;"></td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;">(4.79)</td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;">(4.68)</td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;">(1.90)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; white-space: nowrap; box-shadow: none; border-bottom: none;">Associate degree</td>
+<td style="text-align: center; box-shadow: none; border-bottom: none;">197</td>
+<td style="text-align: center; box-shadow: none; border-bottom: none;">15.13</td>
+<td style="text-align: center; box-shadow: none; border-bottom: none;">18.75</td>
+<td style="text-align: center; box-shadow: none; border-bottom: none;">1.87</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; white-space: nowrap; box-shadow: none;"></td>
+<td style="text-align: center; box-shadow: none;"></td>
+<td style="text-align: center; box-shadow: none;">(4.82)</td>
+<td style="text-align: center; box-shadow: none;">(4.45)</td>
+<td style="text-align: center; box-shadow: none;">(2.57)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; white-space: nowrap; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">Bachelor's degree</td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">494</td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">16.31</td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">19.03</td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">1.98</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; white-space: nowrap; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;"></td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;"></td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;">(4.82)</td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;">(4.82)</td>
+<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;">(2.06)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; white-space: nowrap; box-shadow: none; border-bottom: none;">Graduate/ professional degree</td>
+<td style="text-align: center; box-shadow: none; border-bottom: none;">138</td>
+<td style="text-align: center; box-shadow: none; border-bottom: none;">17.32</td>
+<td style="text-align: center; box-shadow: none; border-bottom: none;">19.22</td>
+<td style="text-align: center; box-shadow: none; border-bottom: none;">1.33</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; white-space: nowrap; box-shadow: none;"></td>
+<td style="text-align: center; box-shadow: none;"></td>
+<td style="text-align: center; box-shadow: none;">(4.72)</td>
+<td style="text-align: center; box-shadow: none;">(4.64)</td>
+<td style="text-align: center; box-shadow: none;">(1.93)</td>
 </tr>
 </tbody>
 </table>
@@ -363,6 +405,54 @@ Wellbeing: Mean (SD)
 <div>
 <figure class="figure">
 <p><img src="data-preparation-script_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="relationship-between-future-prospects-and-resilience-by-education-level" class="level2">
+<h2 class="anchored" data-anchor-id="relationship-between-future-prospects-and-resilience-by-education-level">Relationship between Future Prospects and Resilience by Education Level</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>final_data <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> resilience, <span class="at">y =</span> lad_change)) <span class="sc">+</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">"gray80"</span>) <span class="sc">+</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">width =</span> <span class="fl">0.25</span>, </span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">height =</span> <span class="fl">0.25</span>, </span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.5</span>, </span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">1</span>, </span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"lightblue"</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">"lm"</span>,</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"coral"</span>, </span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"coral"</span>, </span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.15</span>, </span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="dv">1</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> educ_label, <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">labeller =</span> <span class="fu">label_wrap_gen</span>(<span class="at">width =</span> <span class="dv">25</span>)) <span class="sc">+</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Resilience and Future Prospects by Education Level"</span>,</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Resilience"</span>,</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Ladder change (future − current)"</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="dv">11</span>) <span class="sc">+</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">strip.background =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">strip.text =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">hjust =</span> <span class="dv">0</span>),</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.spacing =</span> <span class="fu">unit</span>(<span class="fl">1.2</span>, <span class="st">"lines"</span>),</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.line =</span> <span class="fu">element_line</span>(<span class="at">color =</span> <span class="st">"gray60"</span>),</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.ticks =</span> <span class="fu">element_line</span>(<span class="at">color =</span> <span class="st">"gray60"</span>)</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="data-preparation-script_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
