@@ -1,5 +1,5 @@
 ---
-title: "Beyond the degree: Exploring educational attainment and well-being among young adults in the United States"
+title: "Beyond the degree: Exploring educational attainment and wellbeing among young adults in the United States"
 subtitle: EDST676, Fall 2026
 author: "Jiawen Long, Michelle Arendt, Sijie Liu"
 abstract: "To-write"
@@ -31,11 +31,11 @@ library(kableExtra)
 
 Postsecondary educational attainment is associated with improvement across several life domains, including physical health, literacy, numeracy, financial outcomes, and reported life satisfaction [@gallup].
 
-Previous literature has highlighted the importance of psychological well-being, in particular, as a predictive factor of many of these same outcomes [e.g., @huppert]. Despite the similarity across these findings, research examining the association between psychological well-being and educational attainment remains mixed [@oskrochi]. This may be attributed in part to the heterogeneous conceptualizations of psychological well-being across the literature. Studies addressing psychological well-being variously examine mental health (e.g., symptoms of depression, anxiety, and distress; [@lee]), subjective well-being (e.g., self-reported life satisfaction and happiness; [@araki]), and measures of autonomy, purpose, and self-esteem; [@ryff], rather than adopting a consistent framework of well-being [e.g., @huppert; @willroth].
+Previous literature has highlighted the importance of psychological wellbeing, in particular, as a predictive factor of many of these same outcomes [e.g., @huppert]. Despite the similarity across these findings, research examining the association between psychological wellbeing and educational attainment remains mixed [@oskrochi]. This may be attributed in part to the heterogeneous conceptualizations of psychological wellbeing across the literature. Studies addressing psychological wellbeing variously examine mental health (e.g., symptoms of depression, anxiety, and distress; [@lee]), subjective wellbeing (e.g., self-reported life satisfaction and happiness; [@araki]), and measures of autonomy, purpose, and self-esteem; [@ryff], rather than adopting a consistent framework of wellbeing [e.g., @huppert; @willroth].
 
 One area of interest within the literature is resilience. Existing literature examining resilience and educational attainment prioritize the role of resilience as an avenue towards academic achievement [e.g., @bagdziuniene; @kvintova; @tekin]. It is unclear, however, if the reverse has been examined. Could the successful completion of higher education contribute to individuals’ resilience across non-academic domains? 
 
-Similar trends have been found in the scholarship exploring the role of educational attainment to individuals' outlook on their future. Amid the diversity of well-being measures, items asking respondents to rate their current position in their life and their anticipated position within 5-10 years recur, (e.g., @gallup2022; @winmeasures]), with a small amount of evidence indicating that individuals with as little as a year of experience in postsecondary education express higher optimism about their personal future [@gallup]. However, much like the literature exploring resilience and educational attainment, it is common for future life outlook to be examined as a predictive factor for educational attainment, rather than examining the ways in which educational attainment may influence psychological well-being [e.g., @burger; @rand]. 
+Similar trends have been found in the scholarship exploring the role of educational attainment to individuals' outlook on their future. Amid the diversity of wellbeing measures, items asking respondents to rate their current position in their life and their anticipated position within 5-10 years recur, (e.g., @gallup2022; @winmeasures]), with a small amount of evidence indicating that individuals with as little as a year of experience in postsecondary education express higher optimism about their personal future [@gallup]. However, much like the literature exploring resilience and educational attainment, it is common for future life outlook to be examined as a predictive factor for educational attainment, rather than examining the ways in which educational attainment may influence psychological wellbeing [e.g., @burger; @rand]. 
 
 Accordingly, this exploratory study is guided by the following research question:
 
@@ -43,11 +43,11 @@ Accordingly, this exploratory study is guided by the following research question
 
 # Methodology
 
-## Data Source and Sample
+## Data source and sample
 
-The present study draws on the most recently available data from the National Wellbeing Survey (NWS), an annual geocoded survey of working age adults in the United States [@monnatdata; see @monnat2025 for information on the forthcoming iteration]. A large survey with over 500 variables, the NWS explores well-being across eight overarching domains: Global Life Satisfaction and Psychological Well-Being, Social Relationships and Supports, Health, Health Behaviors, Employment, Income, Demographic Information, and Politics (e.g., political behavior).
+The present study draws on the most recently available data from the National Wellbeing Survey (NWS), an annual geocoded survey of working age adults in the United States [@monnatdata; see @monnat2025 for information on the forthcoming iteration]. A large survey with over 500 variables, the NWS explores wellbeing across eight overarching domains: Global Life Satisfaction and Psychological Wellbeing, Social Relationships and Supports, Health, Health Behaviors, Employment, Income, Demographic Information, and Politics (e.g., political behavior).
 
-A subset of the 2024 NWS dataset was created to address our research question. In accordance with the project requirements, we retained less than 50% of the observations from the original dataset by restricting our sample to young adults aged 18 to 34, drawing on the U.S. Census Bureau's definition of young adulthood [@vespa]. This age range was selected because young adulthood is a period of important educational, occupational, and personal transitions, making it particularly relevant to our research question.
+A subset of the 2024 NWS dataset was created to address our research question. In accordance with the project requirements, we retained less than 50% of the observations from the original dataset by restricting our sample to young adults aged 18 to 34 (n = 2,528), drawing on the U.S. Census Bureau's definition of young adulthood [@vespa]. This age range was selected because young adulthood is a period of important educational, occupational, and personal transitions, making it particularly relevant to our research question.
 
 ```{r prepare subset of original dataset, eval=FALSE, include=FALSE}
 load("data/39493-0001-Data.rda")
@@ -84,7 +84,7 @@ data <- data_raw |>
   relocate(id, .before = age) 
 ```
 
-## Data Preparation and Cleaning
+## Data preparation and cleaning
 
 During data preparation, categorical survey responses were separated into numeric codes and descriptive labels, and a unique identifier was assigned to each respondent. Non-substantive responses were recoded as missing values. We then applied a complete-case approach, excluding respondents with missing values on any of the variables in the initial data subset.
 
@@ -117,13 +117,13 @@ A total of `r nrow(nonmissing_data)-nrow(complete_data)` observations with missi
 
 ## Measures
 
-### Life Satisfaction
+### Life satisfaction
 
-Life satisfaction was measured using five items assessing respondents' overall satisfaction with their lives. Responses to the five items were summed to create a composite score ranging from 5 to 25, with higher scores indicating greater life satisfaction.
+The NWS draws on Diener et al.'s _Satisfaction with Life Scale_ [-@diener] in its measure of respondents' global life satisfaction. Responses to the five items were summed to create a composite score ranging from 5 to 25, with higher scores indicating greater life satisfaction.
 
 ### Resilience
 
-Resilience was measured using six items assessing respondents' perceived ability to recover from stressful or difficult experiences. Three negatively worded items were reverse-coded before all six items were summed. Composite scores ranged from 6 to 30, with higher scores indicating greater self-reported resilience.
+Resilience, understood as NWS respondents' perceived ability to recover from stressful or difficult experiences, was measured using six items adapted from Smith et al.[@-smith]. Three negatively worded items were reverse-coded before all six items were summed. Composite scores ranged from 6 to 30, with higher scores indicating greater self-reported resilience.
 
 ```{r, include=FALSE}
 complete_data <- complete_data |> 
@@ -141,9 +141,9 @@ complete_data <- complete_data |>
 summary(complete_data |> select(life_sat, resilience))
 ```
 
-### Future Life Outlook
+### Future life outlook
 
-Respondents rated their current lives and their anticipated lives five years from now using two life ladder items. Expected life improvement was calculated by subtracting the current life evaluation from the future life evaluation. Positive scores indicate expected improvement, zero indicates no expected change, and negative scores indicate expected deterioration.
+NWS respondents rated their current lives and their anticipated lives five years in the future using two life ladder items (that is, respondents were asked to imagine a ladder with 10 steps numbered from 0 to 10, with 10 representing the best possible life for them, and 0 the worst). Expected life improvement was calculated by subtracting the current life evaluation from the future life evaluation. Positive scores indicate expected improvement, zero indicates no expected change, and negative scores indicate expected deterioration.
 
 ```{r, include=FALSE}
 complete_data <- complete_data |> 
@@ -191,15 +191,13 @@ final_data <- final_data |>
 
 ## Data analysis
 
-We conducted descriptive analyses and exploratory data visualizations to examine the relationships between educational attainment and well-being. Sample sizes, means, and standard deviations were calculated for each education group. Violin plots with embedded boxplots were used to examine the distributions of life satisfaction and resilience. A dumbbell chart was used to compare mean current and future life evaluations, and a proportional stacked bar chart was used to examine the distribution of future life outlook across education levels. Finally, faceted scatterplots with fitted linear regression lines were used to explore the relationship between resilience and expected life improvement within each education group.
+We conducted descriptive analyses and exploratory data visualizations to examine the relationships between educational attainment and our selected wellbeing variables. Sample sizes, means, and standard deviations were calculated for each education group. Violin plots with embedded boxplots were used to examine the distributions of life satisfaction and resilience. A dumbbell chart was used to compare mean current and future life evaluations, and a proportional stacked bar chart was used to examine the distribution of future life outlook across education levels. Finally, faceted scatterplots with fitted linear regression lines were used to explore the relationship between resilience and expected life improvement within each education group.
 
 All data preparation, cleaning, analysis, and visualization were conducted in R [@R] using the tidyverse [@tidyverse], here [@here], rio [@rio], janitor[@janitor], knitr [@knitr], and kableExtra [@kableExtra] packages.
 
 # Results
 
-## Descriptive Summary of Wellbeing Variables by Education Level
-
-<!-- There could be a fun/simple opportunity in the writeup to use inline code to report means and SDs -->
+## Descriptive summary of wellbeing variables by education level
 
 ```{r}
 shade_rows <- which(ceiling(1:12 / 2) %% 2 == 1)  
@@ -250,7 +248,7 @@ The standard deviations are similar across education levels for all three measur
 
 This descriptive table provides a useful overview. However, since group means can hide how scores are distributed within each group, we need to examine the full distributions behind these averages and look more closely at each pair of relationship.
 
-## Education and well-being variables visualizations
+## Education and wellbeing variables visualizations
 
 ```{r}
 ##  Education and Life Satisfaction Visualization
@@ -278,7 +276,7 @@ coord_flip()
 
 Figure 1 is a violin plot that shows the distribution of life satisfaction by level of education, with an embedded boxplot marking the median and the 25th and 75th percentiles, and the violin shape showing the overall density. From the plot, we can see that the distributions of life satisfaction are similar for the four lowest education levels, each with a median of approximately 15. It is observably higher among respondents with a bachelor’s degree with a median of around 18 and largest among those with a graduate or professional degree with a median of around 19. Although the distributions overlapped substantially and every education group included respondents across nearly the full range of possible scores, their shapes differed. For the four lowest education levels, the widest part of each violin is centered near the middle of the scale (around 15), with scores spread fairly evenly on either side. For respondents with a bachelor's degree or higher, the widest part of each violin shifted toward higher scores. This indicates that a larger share of respondents in these groups reported relatively higher life satisfaction, rather than only a few highly satisfied individuals raising the group average shown in the table above. Overall, we can conclude that higher average life satisfaction among more-educated respondents is concentrated at the bachelor’s level and above, rather than increasing steadily at each step of education.
 
-## Education and Resilience Visualization
+## Education and resilience 
 
 ```{r}
 final_data |>
@@ -306,7 +304,7 @@ coord_flip()
 
 Figure 2 is a violin plot that focuses on the distribution of resilience by education level. Similarly, it shows the medians, the 25th and 75th percentiles, and the overall density at each level. We can see from the plot that resilience is more similar across education levels than life satisfaction. Medians range from over 18 for respondents with no high school diploma, high school diploma or GED, and some college experience to nearly 20 for people with associate, bachelor’s, and graduate or professional degrees. Respondents without a high school diploma had a longer tail toward low resilience, with a lower first quartile than the other groups, indicating a larger share of respondents with relatively low resilience. The distribution for respondents with an associate degree showed roughly the opposite shape, with its middle 50% of scores extending further toward higher resilience. The distributions for respondents with a high school diploma or GED and those with some college experience are fairly symmetric around the middle of the scale. For respondents with a bachelor's degree or higher, the distributions are slightly weighted toward higher scores, with upper quartiles at approximately 22–23. Overall, resilience differed only modestly across education levels, with the main differences appearing in the shapes of the distributions rather than in their centers.
 
-## Current and Future Life Outlook by Education
+## Current and future life outlook
 
 ```{r}
 #Reshape the data
@@ -349,7 +347,7 @@ ladder_summary |>
 
 Figure 3 is a dumbbell chart showing the mean current and future life evaluations for each education group. It shows that, across all the groups, respondents’ mean expected life evaluation five years from now is higher than their current evaluation. This means that the respondents in the sample, on average, are anticipating a better life in five years. It also shows that the mean current ladder scores rose with education, from approximately 5.2 among respondents without a high school diploma or with some college experience to approximately 6.4 among those with a graduate or professional degree. In contrast, mean future scores are similar across all groups, ranging only from approximately 7.4 to 7.8. Therefore, the smaller expected improvement among more-educated respondents reflects their higher current evaluations rather than their lower expectations for the future than the other groups. Overall, the young adults in our sample at every education level anticipated reaching a similar place on the ladder, but those with less education perceived themselves starting from further below it.
 
-## Future Life Outlook by Education Level
+## Future life outlook by education level
 
 ```{r}
 final_data |> 
@@ -379,7 +377,7 @@ final_data |>
 
 Figure 4 takes a closer look at future outlook by education level and reveals patterns that the group means in Table 1 and Figure 3 conceal. This is a proportional stacked bar chart showing the proportion of respondents in each education group who expect their lives to be better, the same, or worse in five years. While every group's average expected change is positive, as shown in the earlier table and dumbbell chart, there are between roughly 11% and 26% of respondents in each group expect their lives to stay the same or get worse. Notably, groups with similar average ladder change differ in how optimism is distributed. Respondents with an associate degree and those with a bachelor's degree have nearly identical mean expected improvements (1.87 and 1.98), yet the share expecting a worse future is almost twice as large among associate degree holders (approximately 15% vs. 8%), the largest share of any group. Respondents with some college are the most optimistic group, with only about 4% expecting their lives to get worse, while those without a high school diploma have the largest share expecting no change (approximately 16%). From this plot, we can conclude that the share of respondents expecting their lives to improve did not increase consistently with education. Although most respondents in every group expect life improvement, there are also a meaningful minority who expect their lives to stay the same or get worse in each group.
 
-## Relationship between Future Prospects and Resilience by Education Level
+## Relationship between future outlook and resilience by education level
 
 ```{r}
 final_data |>
@@ -423,17 +421,17 @@ Within most education levels, resilience showed little relationship with expecte
 
 # Discussion
 
-This exploratory study investigates how life satisfaction, resilience, and future prospects varied across education levels among the sample of young adults aged 18 to 34 in NWS 2024. We find that respondents with more education report higher life satisfaction, which is consistent with prior research [@gallup], although this difference is concentrated at the bachelor's level and above. The differences in resilience by education level are more modest, suggesting that education-related differences may depend on which dimension of well-being is examined [@oskrochi]. An interesting finding from our study is that more-educated respondents expected smaller improvements in their lives. However, with a closer analysis, this is not because they expected a worse future. The smaller expected improvement only reflects their higher current ratings as the future ratings are similar across groups. Lastly, resilience is largely unrelated to expected improvement within most education groups, with the only positive relationship appearing in the small graduate or professional degree group.
+This exploratory study investigates how life satisfaction, resilience, and future prospects varied across education levels among the sample of young adults aged 18 to 34 in NWS 2024. We find that respondents with more education report higher life satisfaction, which is consistent with prior research [@gallup], although this difference is concentrated at the bachelor's level and above. The differences in resilience by education level are more modest, suggesting that education-related differences may depend on which dimension of wellbeing is examined [@oskrochi]. An interesting finding from our study is that more-educated respondents expected smaller improvements in their lives. However, with a closer analysis, this is not because they expected a worse future. The smaller expected improvement only reflects their higher current ratings as the future ratings are similar across groups. Lastly, resilience is largely unrelated to expected improvement within most education groups, with the only positive relationship appearing in the small graduate or professional degree group.
 
-One possible explanation for the different patterns observed in life satisfaction and resilience is that these two measures capture different aspects of well-being. Higher educational attainment may provide access to greater employment opportunities, financial stability, and other resources that contribute to life satisfaction. Resilience, however, may depend more on personal experiences, coping skills, and social support, which may not necessarily vary with educational attainment. These findings highlight the importance of examining different dimensions of well-being rather than treating well-being as a single construct.
+One possible explanation for the different patterns observed in life satisfaction and resilience is that these two measures capture different aspects of wellbeing. Higher educational attainment may provide access to greater employment opportunities, financial stability, and other resources that contribute to life satisfaction. Resilience, however, may depend more on personal experiences, coping skills, and social support, which may not necessarily vary with educational attainment. These findings highlight the importance of examining different dimensions of wellbeing rather than treating wellbeing as a single construct.
 
 Another interesting finding is that respondents with lower educational attainment generally anticipated greater improvements in their lives over the next five years. This may be particularly relevant given the age range of our sample. Some respondents with lower educational attainment may still be pursuing their education or establishing their careers and therefore anticipate greater changes in their future circumstances. In contrast, respondents who have already completed higher levels of education may perceive their current lives as closer to their desired future. Importantly, smaller expected improvements should not necessarily be interpreted as a less positive future outlook, particularly given the relatively similar future life evaluations across education groups.
 
-The weak relationship between resilience and expected life improvement across most education groups also suggests that the ability to recover from difficulties and expectations about future life circumstances may represent distinct aspects of well-being. Individuals who perceive themselves as resilient may not necessarily expect substantial improvements in their lives, particularly if they are already satisfied with their current circumstances.
+The weak relationship between resilience and expected life improvement across most education groups also suggests that the ability to recover from difficulties and expectations about future life circumstances may represent distinct aspects of wellbeing. Individuals who perceive themselves as resilient may not necessarily expect substantial improvements in their lives, particularly if they are already satisfied with their current circumstances.
 
 An important caveat is that these findings should be interpreted with several limitations in mind. Because our analysis is descriptive without rigorous statistical analysis, it cannot establish causal relationship and show whether education contributes to individual's wellbeing or optimism about future. In addition, for the age group from 18 to 34, some younger respondents may still be in school. Therefore, in our sample, some, if not most, of respondents’ current education level may not reflect their final attainment. Thus, some results need to be read with the potential confounding of age here. Also, because the sample in NWS is not a probability one, and because our analysis is limited to respondents aged 18 to 34 with complete data, our findings only describe this sample and cannot be generalized to the broader population of U.S.. Finally, expected life improvement was also measured as the difference between current and future life evaluations rather than as a direct measure of optimism. This difference score may be influenced by ceiling effects, as respondents with higher current life evaluations have less room for improvement on the scale.
 
-Overall, our findings suggest that the relationship between educational attainment and well-being varies depending on the dimension of well-being examined. While higher educational attainment was associated with greater life satisfaction in our sample, similar patterns were less apparent for resilience and future life outlook. Future research could build on these exploratory findings by accounting for demographic and socioeconomic factors and using longitudinal data to better understand how education and well-being change throughout young adulthood.
+Overall, our findings suggest that the relationship between educational attainment and wellbeing varies depending on the dimension of wellbeing examined. While higher educational attainment was associated with greater life satisfaction in our sample, similar patterns were less apparent for resilience and future life outlook. Future research could build on these exploratory findings by accounting for demographic and socioeconomic factors and using longitudinal data to better understand how education and wellbeing change throughout young adulthood.
 
 \newpage
 
