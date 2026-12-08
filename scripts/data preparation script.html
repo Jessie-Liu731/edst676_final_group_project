@@ -62,7 +62,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="data preparation script_files/libs/clipboard/clipboard.min.js"></script>
@@ -90,14 +110,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#data-preparation" id="toc-data-preparation" class="nav-link active" data-scroll-target="#data-preparation">Data Preparation</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#methodology" id="toc-methodology" class="nav-link" data-scroll-target="#methodology">Methodology</a>
+  <ul class="collapse">
+  <li><a href="#data-selection-feel-free-to-change-namestructure" id="toc-data-selection-feel-free-to-change-namestructure" class="nav-link" data-scroll-target="#data-selection-feel-free-to-change-namestructure">Data selection (feel free to change name/structure)</a>
+  <ul class="collapse">
+  <li><a href="#life-satisfaction" id="toc-life-satisfaction" class="nav-link" data-scroll-target="#life-satisfaction">Life Satisfaction</a></li>
+  <li><a href="#resilience" id="toc-resilience" class="nav-link" data-scroll-target="#resilience">Resilience</a></li>
+  <li><a href="#whatever-we-decide-to-call-the-ladder-variable" id="toc-whatever-we-decide-to-call-the-ladder-variable" class="nav-link" data-scroll-target="#whatever-we-decide-to-call-the-ladder-variable">(Whatever we decide to call the ladder variable)</a></li>
+  </ul></li>
+  <li><a href="#data-analysis" id="toc-data-analysis" class="nav-link" data-scroll-target="#data-analysis">Data analysis</a></li>
+  </ul></li>
   <li><a href="#data-cleaning" id="toc-data-cleaning" class="nav-link" data-scroll-target="#data-cleaning">Data Cleaning</a>
   <ul class="collapse">
   <li><a href="#remove-observations-with-non-valid-responses" id="toc-remove-observations-with-non-valid-responses" class="nav-link" data-scroll-target="#remove-observations-with-non-valid-responses">1. Remove observations with non-valid responses</a></li>
   <li><a href="#compute-composite-scores" id="toc-compute-composite-scores" class="nav-link" data-scroll-target="#compute-composite-scores">2. compute composite scores</a></li>
   <li><a href="#measure-future-prospects" id="toc-measure-future-prospects" class="nav-link" data-scroll-target="#measure-future-prospects">3. measure future prospects</a></li>
   </ul></li>
-  <li><a href="#data-visualizations" id="toc-data-visualizations" class="nav-link" data-scroll-target="#data-visualizations">Data visualizations</a>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
   <ul class="collapse">
   <li><a href="#descriptive-summary-of-wellbeing-variables-by-education-level" id="toc-descriptive-summary-of-wellbeing-variables-by-education-level" class="nav-link" data-scroll-target="#descriptive-summary-of-wellbeing-variables-by-education-level">Descriptive Summary of Wellbeing Variables by Education Level</a></li>
   <li><a href="#education-and-well-being-variables-visualizations" id="toc-education-and-well-being-variables-visualizations" class="nav-link" data-scroll-target="#education-and-well-being-variables-visualizations">Education and well-being variables visualizations</a></li>
@@ -106,6 +136,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#future-life-outlook-by-education-level" id="toc-future-life-outlook-by-education-level" class="nav-link" data-scroll-target="#future-life-outlook-by-education-level">Future Life Outlook by Education Level</a></li>
   <li><a href="#relationship-between-future-prospects-and-resilience-by-education-level" id="toc-relationship-between-future-prospects-and-resilience-by-education-level" class="nav-link" data-scroll-target="#relationship-between-future-prospects-and-resilience-by-education-level">Relationship between Future Prospects and Resilience by Education Level</a></li>
   </ul></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
 </div>
@@ -142,8 +174,46 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="data-preparation" class="level1">
-<h1>Data Preparation</h1>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p>Postsecondary educational attainment is associated with improvement across several life domains, including physical health, literacy, numeracy, financial outcomes, and reported life satisfaction <span class="citation" data-cites="gallup">(<a href="#ref-gallup" role="doc-biblioref">Gallup &amp; Lumina Foundation, 2023</a>)</span>.</p>
+<p>Previous literature has highlighted the importance of psychological well-being, in particular, as a predictive factor of many of these same outcomes <span class="citation" data-cites="huppert">(e.g., <a href="#ref-huppert" role="doc-biblioref">Huppert, 2009</a>)</span>. Despite the similarity across these findings, research examining the association between psychological well-being and educational attainment remains mixed <span class="citation" data-cites="oskrochi">(<a href="#ref-oskrochi" role="doc-biblioref">Oskrochi et al., 2026</a>)</span>. This may be attributed in part to the heterogeneous conceptualizations of psychological well-being across the literature. Studies addressing psychological well-being variously examine mental health [e.g., symptoms of depression, anxiety, and distress; <span class="citation" data-cites="lee">Lee &amp; Yang (<a href="#ref-lee" role="doc-biblioref">2022</a>)</span>], subjective well-being [e.g., self-reported life satisfaction and happiness; <span class="citation" data-cites="araki">Araki (<a href="#ref-araki" role="doc-biblioref">2022</a>)</span>], and measures of autonomy, purpose, and self-esteem; <span class="citation" data-cites="ryff">(<a href="#ref-ryff" role="doc-biblioref">Ryff, 2013</a>)</span>), rather than adopting a consistent framework of well-being <span class="citation" data-cites="huppert willroth">(e.g., <a href="#ref-huppert" role="doc-biblioref">Huppert, 2009</a>; <a href="#ref-willroth" role="doc-biblioref">Willroth, 2023</a>)</span>.</p>
+<p>One area of interest within the literature is resilience. Existing literature examining resilience and educational attainment prioritize the role of resilience as an avenue towards academic achievement <span class="citation" data-cites="bagdziuniene kvintova tekin">(e.g., <a href="#ref-bagdziuniene" role="doc-biblioref">Bagdžiūnienė et al., 2025</a>; <a href="#ref-tekin" role="doc-biblioref">Erduran Tekin, 2026</a>; <a href="#ref-kvintova" role="doc-biblioref">Kvintová et al., 2026</a>)</span>. It is unclear, however, if the reverse has been examined. Could the successful completion of higher education contribute to individuals’ resilience across non-academic domains?</p>
+<!-- (Do we also need to mention optimism about future (and its relationship with education and resilience) here since there are at least three plots on that) -->
+<p>Accordingly, this exploratory study is guided by the following research question:</p>
+<blockquote class="blockquote">
+<p>What relationship exists between individuals’ education levels, their self-reported resilience, and optimism about their future?</p>
+</blockquote>
+</section>
+<section id="methodology" class="level1">
+<h1>Methodology</h1>
+<section id="data-selection-feel-free-to-change-namestructure" class="level2">
+<h2 class="anchored" data-anchor-id="data-selection-feel-free-to-change-namestructure">Data selection (feel free to change name/structure)</h2>
+<p>The present study draws on the most recently available data from the National Wellbeing Survey (NWS), an annual geocoded survey of working age adults in the United States <span class="citation" data-cites="monnatdata monnat2025">(<a href="#ref-monnatdata" role="doc-biblioref">Monnat &amp; Gutin, 2025a</a>; see <a href="#ref-monnat2025" role="doc-biblioref">Monnat &amp; Gutin, 2025b</a> for information on the forthcoming iteration)</span>. A large survey with over 500 variables, the NWS explores well-being across eight overarching domains: Global Life Satisfaction and Psychological Well-Being, Social Relationships and Supports, Health, Health Behaviors, Employment, Income, Demographic Information, and Politics (e.g., political behavior).</p>
+<p>A subset of the 2024 NWS dataset was created to address our research question. The final subset retained 13 of the 17 Global Life Satisfaction and Psychological Well-Being items, described below:</p>
+<section id="life-satisfaction" class="level3">
+<h3 class="anchored" data-anchor-id="life-satisfaction">Life Satisfaction</h3>
+<!-- ((Briefly describe the 6 items and explain composite score. Could code fold code for the composite scores somewhere around here)) -->
+</section>
+<section id="resilience" class="level3">
+<h3 class="anchored" data-anchor-id="resilience">Resilience</h3>
+<!-- ((Briefly describe the items and explain composite score)) -->
+</section>
+<section id="whatever-we-decide-to-call-the-ladder-variable" class="level3">
+<h3 class="anchored" data-anchor-id="whatever-we-decide-to-call-the-ladder-variable">(Whatever we decide to call the ladder variable)</h3>
+<!-- ((Write-up here, creation of lad_change and rationale)) -->
+<p>Demographic variables connected to age, sex, race, and educational attainment were also retained in the subset.</p>
+<!-- ((If we decide to have a table for the methodology section, this could be a good opportunity to refer to it and just have a table with all the variables in final_data for easy visual access. We can add a description of each variable if needed too.)) -->
+<p>Finally, in accordance with ((this is where we need to write up the fact that we included less than 50% of observations by selecting young adults. For the operationalization of young adults being between 18-34, drawing on Vespa, 2017 <span class="citation" data-cites="vespa">(<a href="#ref-vespa" role="doc-biblioref">Vespa, 2017</a>)</span> US census bureau text on the changing economics and demographics of young adulthood))</p>
+</section>
+</section>
+<section id="data-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="data-analysis">Data analysis</h2>
+<!-- ((Brief description that we did descriptive statistics and exploratory visualizations.)) -->
+<ul>
+<li>List packages used so we can cite. Format in-text however you’d like. <span class="citation" data-cites="R">(<a href="#ref-R" role="doc-biblioref">R Core Team, 2024</a>)</span> <span class="citation" data-cites="tidyverse">(<a href="#ref-tidyverse" role="doc-biblioref">Wickham et al., 2019</a>)</span> <span class="citation" data-cites="here">(<a href="#ref-here" role="doc-biblioref">Müller, 2025</a>)</span> <span class="citation" data-cites="rio">(<a href="#ref-rio" role="doc-biblioref">Chan et al., 2023</a>)</span> ## fun fact our family cat is named Rio so every time I load the package I chuckle <span class="citation" data-cites="knitr">(<a href="#ref-knitr" role="doc-biblioref">Xie, 2024</a>)</span> <span class="citation" data-cites="kableExtra">(<a href="#ref-kableExtra" role="doc-biblioref">Zhu, 2026</a>)</span> # Data Preparation <!-- are we keeping this visible in the final html? --></li>
+</ul>
+</section>
 </section>
 <section id="data-cleaning" class="level1">
 <h1>Data Cleaning</h1>
@@ -157,17 +227,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="measure-future-prospects" class="level2">
 <h2 class="anchored" data-anchor-id="measure-future-prospects">3. measure future prospects</h2>
-<p>To facilitate subsequent analyses, we also construct two variables to measure positivism towards the future for personal life and societal development, respectively. The <code>lad_change</code> is a continuous variable that measures participant’s own estimation of change in their personal life from now to 5 years later. The range of value is from -9 to 10 and the higher the value, the more positive the participant’s outlook on their future. We also construct a variable to measure positivism towards the future for personal life and societal development, respectively. The <code>lad_change</code> is a continuous variable that measures participant’s own estimation of change in their personal life from now to 5 years later. The range of value is from -9 to 10 and the higher the value, the more positive the participant’s outlook on their future.</p>
+<!-- ((need to omit societal development element)) -->
+<p>To facilitate subsequent analyses, we also construct two variables to measure optimism towards the future for personal life and societal development, respectively. The <code>lad_change</code> is a continuous variable that measures participant’s own estimation of change in their personal life from now to 5 years later. The range of value is from -9 to 10 and the higher the value, the more positive the participant’s outlook on their future. We also construct a variable to measure positivism towards the future for personal life and societal development, respectively. The <code>lad_change</code> is a continuous variable that measures participant’s own estimation of change in their personal life from now to 5 years later. The range of value is from -9 to 10 and the higher the value, the more positive the participant’s outlook on their future.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>final_data <span class="ot">&lt;-</span> complete_data <span class="sc">|&gt;</span> </span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id, age, sex_label, racerec_label, educ_label, life_sat, resilience, lad_now, lad_fut, lad_change)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 </section>
-<section id="data-visualizations" class="level1">
-<h1>Data visualizations</h1>
+<section id="results" class="level1">
+<h1>Results</h1>
 <section id="descriptive-summary-of-wellbeing-variables-by-education-level" class="level2">
 <h2 class="anchored" data-anchor-id="descriptive-summary-of-wellbeing-variables-by-education-level">Descriptive Summary of Wellbeing Variables by Education Level</h2>
+<!-- There could be a fun/simple opportunity in the writeup to use inline code to report means and SDs -->
 <div class="cell">
 <div class="cell-output-display">
 <table class="table caption-top table-sm table-striped small">
@@ -195,21 +267,21 @@ Wellbeing: Mean (SD)
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left; white-space: nowrap; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">No high school diploma</td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">205</td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">14.08</td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">17.40</td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">2.25</td>
+<td style="text-align: left; white-space: nowrap; box-shadow: none; background-color: white !important; border-bottom: none;">No high school diploma</td>
+<td style="text-align: center; box-shadow: none; background-color: white !important; border-bottom: none;">205</td>
+<td style="text-align: center; box-shadow: none; background-color: white !important; border-bottom: none;">14.08</td>
+<td style="text-align: center; box-shadow: none; background-color: white !important; border-bottom: none;">17.40</td>
+<td style="text-align: center; box-shadow: none; background-color: white !important; border-bottom: none;">2.25</td>
 </tr>
 <tr class="even">
-<td style="text-align: left; white-space: nowrap; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;"></td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;"></td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;">(4.59)</td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;">(4.46)</td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;">(2.35)</td>
+<td style="text-align: left; white-space: nowrap; box-shadow: none; background-color: white !important;"></td>
+<td style="text-align: center; box-shadow: none; background-color: white !important;"></td>
+<td style="text-align: center; box-shadow: none; background-color: white !important;">(4.59)</td>
+<td style="text-align: center; box-shadow: none; background-color: white !important;">(4.46)</td>
+<td style="text-align: center; box-shadow: none; background-color: white !important;">(2.35)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left; white-space: nowrap; box-shadow: none; border-bottom: none;">High school diploma/GED</td>
+<td style="text-align: left; white-space: nowrap; box-shadow: none; border-bottom: none;">High school diploma/ GED</td>
 <td style="text-align: center; box-shadow: none; border-bottom: none;">765</td>
 <td style="text-align: center; box-shadow: none; border-bottom: none;">14.95</td>
 <td style="text-align: center; box-shadow: none; border-bottom: none;">18.38</td>
@@ -223,18 +295,18 @@ Wellbeing: Mean (SD)
 <td style="text-align: center; box-shadow: none;">(2.52)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left; white-space: nowrap; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">Some college</td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">625</td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">14.67</td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">18.41</td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">2.53</td>
+<td style="text-align: left; white-space: nowrap; box-shadow: none; background-color: white !important; border-bottom: none;">Some college</td>
+<td style="text-align: center; box-shadow: none; background-color: white !important; border-bottom: none;">625</td>
+<td style="text-align: center; box-shadow: none; background-color: white !important; border-bottom: none;">14.67</td>
+<td style="text-align: center; box-shadow: none; background-color: white !important; border-bottom: none;">18.41</td>
+<td style="text-align: center; box-shadow: none; background-color: white !important; border-bottom: none;">2.53</td>
 </tr>
 <tr class="even">
-<td style="text-align: left; white-space: nowrap; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;"></td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;"></td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;">(4.79)</td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;">(4.68)</td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;">(1.90)</td>
+<td style="text-align: left; white-space: nowrap; box-shadow: none; background-color: white !important;"></td>
+<td style="text-align: center; box-shadow: none; background-color: white !important;"></td>
+<td style="text-align: center; box-shadow: none; background-color: white !important;">(4.79)</td>
+<td style="text-align: center; box-shadow: none; background-color: white !important;">(4.68)</td>
+<td style="text-align: center; box-shadow: none; background-color: white !important;">(1.90)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left; white-space: nowrap; box-shadow: none; border-bottom: none;">Associate degree</td>
@@ -251,18 +323,18 @@ Wellbeing: Mean (SD)
 <td style="text-align: center; box-shadow: none;">(2.57)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left; white-space: nowrap; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">Bachelor's degree</td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">494</td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">16.31</td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">19.03</td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important; border-bottom: none;">1.98</td>
+<td style="text-align: left; white-space: nowrap; box-shadow: none; background-color: white !important; border-bottom: none;">Bachelor's degree</td>
+<td style="text-align: center; box-shadow: none; background-color: white !important; border-bottom: none;">494</td>
+<td style="text-align: center; box-shadow: none; background-color: white !important; border-bottom: none;">16.31</td>
+<td style="text-align: center; box-shadow: none; background-color: white !important; border-bottom: none;">19.03</td>
+<td style="text-align: center; box-shadow: none; background-color: white !important; border-bottom: none;">1.98</td>
 </tr>
 <tr class="even">
-<td style="text-align: left; white-space: nowrap; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;"></td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;"></td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;">(4.82)</td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;">(4.82)</td>
-<td style="text-align: center; box-shadow: none; background-color: rgba(242, 242, 242, 1) !important;">(2.06)</td>
+<td style="text-align: left; white-space: nowrap; box-shadow: none; background-color: white !important;"></td>
+<td style="text-align: center; box-shadow: none; background-color: white !important;"></td>
+<td style="text-align: center; box-shadow: none; background-color: white !important;">(4.82)</td>
+<td style="text-align: center; box-shadow: none; background-color: white !important;">(4.82)</td>
+<td style="text-align: center; box-shadow: none; background-color: white !important;">(2.06)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left; white-space: nowrap; box-shadow: none; border-bottom: none;">Graduate/ professional degree</td>
@@ -282,6 +354,11 @@ Wellbeing: Mean (SD)
 </table>
 </div>
 </div>
+<p>Table 1 presents the sample size by education level and the average value of the wellbeing and prospect variables of interest, along with their standard deviations, on each education level.</p>
+<p>Out of the 2424 young adults in our sample, the largest groups are respondents with a high school diploma or GED (n=765), and those who had attended college but had not (yet) completed a degree (n=625). The smallest groups are those with a graduate or professional degree (n=138) and with associate degree (n=197). This is a reasonable distribution given that our sample is aged 18 to 34, and many younger respondents may not yet have had the chance to complete a bachelor’s or graduate degree.</p>
+<p>From this table, we can see that mean life satisfaction is generally higher with higher levels of education, ranging from 14.08 among respondents without a high school diploma to 17.32 among those with a graduate or professional degree. Resilience followes a similar but more modest pattern, rising from 17.40 for respondents without a high school diploma to 19.22 among those with a graduate or professional degree. Ladder change, which measures respondents’ future prospects, shows the opposite pattern. While respondents in every group expect their lives to improve over the next five years, the expected improvement is smallest, slightly over one step up, among those with a graduate or professional degree, and largest, more than two and a half steps up, among those who had attended college but had not (yet) completed a degree.</p>
+<p>The standard deviations are similar across education levels for all three measures (approximately 4.3 to 4.8 for life satisfaction and resilience, and 1.9 to 2.6 for ladder change), and they are large relative to the differences between group means. This indicates that there is considerable variation within each education group, meaning that respondents with the same level of education often reported quite different levels of wellbeing and optimism of future.</p>
+<p>This descriptive table provides a useful overview. However, since group means can hide how scores are distributed within each group, we need to examine the full distributions behind these averages and look more closely at each pair of relationship.</p>
 </section>
 <section id="education-and-well-being-variables-visualizations" class="level2">
 <h2 class="anchored" data-anchor-id="education-and-well-being-variables-visualizations">Education and well-being variables visualizations</h2>
@@ -294,6 +371,7 @@ Wellbeing: Mean (SD)
 </div>
 </div>
 </div>
+<p>Figure 1 is a violin plot that shows the distribution of life satisfaction by level of education, with an embedded boxplot marking the median and the 25th and 75th percentiles, and the violin shape showing the overall density. From the plot, we can see that the distributions of life satisfaction are similar for the four lowest education levels, each with a median of approximately 15. It is observably higher among respondents with a bachelor’s degree with a median of around 18 and largest among those with a graduate or professional degree with a median of around 19. Although the distributions overlapped substantially and every education group included respondents across nearly the full range of possible scores, their shapes differed. For the four lowest education levels, the widest part of each violin is centered near the middle of the scale (around 15), with scores spread fairly evenly on either side. For respondents with a bachelor’s degree or higher, the widest part of each violin shifted toward higher scores. This indicates that a larger share of respondents in these groups reported relatively higher life satisfaction, rather than only a few highly satisfied individuals raising the group average shown in the table above. Overall, we can conclude that higher average life satisfaction among more-educated respondents is concentrated at the bachelor’s level and above, rather than increasing steadily at each step of education.</p>
 </section>
 <section id="education-and-resilience-visualization" class="level2">
 <h2 class="anchored" data-anchor-id="education-and-resilience-visualization">Education and Resilience Visualization</h2>
@@ -302,7 +380,7 @@ Wellbeing: Mean (SD)
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(educ_label, resilience, <span class="at">fill =</span> educ_label)) <span class="sc">+</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_violin</span>(</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.8</span>,</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">trim =</span> <span class="cn">FALSE</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">trim =</span> <span class="cn">TRUE</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(</span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">width =</span> <span class="fl">0.12</span>,</span>
@@ -326,6 +404,7 @@ Wellbeing: Mean (SD)
 </div>
 </div>
 </div>
+<p>Figure 2 is a violin plot that focuses on the distribution of resilience by education level. Similarly, it shows the medians, the 25th and 75th percentiles, and the overall density at each level. We can see from the plot that resilience is more similar across education levels than life satisfaction. Medians range from over 18 for respondents with no high school diploma, high school diploma or GED, and some college experience to nearly 20 for people with associate, bachelor’s, and graduate or professional degrees. Respondents without a high school diploma had a longer tail toward low resilience, with a lower first quartile than the other groups, indicating a larger share of respondents with relatively low resilience. The distribution for respondents with an associate degree showed roughly the opposite shape, with its middle 50% of scores extending further toward higher resilience. The distributions for respondents with a high school diploma or GED and those with some college experience are fairly symmetric around the middle of the scale. For respondents with a bachelor’s degree or higher, the distributions are slightly weighted toward higher scores, with upper quartiles at approximately 22–23. Overall, resilience differed only modestly across education levels, with the main differences appearing in the shapes of the distributions rather than in their centers.</p>
 </section>
 <section id="current-and-future-life-evaluations-by-education" class="level2">
 <h2 class="anchored" data-anchor-id="current-and-future-life-evaluations-by-education">Current and Future Life evaluations by Education</h2>
@@ -374,6 +453,7 @@ Wellbeing: Mean (SD)
 </div>
 </div>
 </div>
+<p>Figure 3 is a dumbbell chart showing the mean current and future life evaluations for each education group. It shows that, across all the groups, respondents’ mean expected life evaluation five years from now is higher than their current evaluation. This means that the respondents in the sample, on average, are anticipating a better life in five years. It also shows that the mean current ladder scores rose with education, from approximately 5.2 among respondents without a high school diploma or with some college experience to approximately 6.4 among those with a graduate or professional degree. In contrast, mean future scores are similar across all groups, ranging only from approximately 7.4 to 7.8. Therefore, the smaller expected improvement among more-educated respondents reflects their higher current evaluations rather than their lower expectations for the future than the other groups. Overall, the young adults in our sample at every education level anticipated reaching a similar place on the ladder, but those with less education perceived themselves starting from further below it.</p>
 </section>
 <section id="future-life-outlook-by-education-level" class="level2">
 <h2 class="anchored" data-anchor-id="future-life-outlook-by-education-level">Future Life Outlook by Education Level</h2>
@@ -409,6 +489,7 @@ Wellbeing: Mean (SD)
 </div>
 </div>
 </div>
+<p>Figure 4 takes a closer look at future outlook by education level and reveals patterns that the group means in Table 1 and Figure 3 conceal. This is a proportional stacked bar chart showing the proportion of respondents in each education group who expect their lives to be better, the same, or worse in five years. While every group’s average expected change is positive, as shown in the earlier table and dumbbell chart, there are between roughly 11% and 26% of respondents in each group expect their lives to stay the same or get worse. Notably, groups with similar average ladder change differ in how optimism is distributed. Respondents with an associate degree and those with a bachelor’s degree have nearly identical mean expected improvements (1.87 and 1.98), yet the share expecting a worse future is almost twice as large among associate degree holders (approximately 15% vs.&nbsp;8%), the largest share of any group. Respondents with some college are the most optimistic group, with only about 4% expecting their lives to get worse, while those without a high school diploma have the largest share expecting no change (approximately 16%). From this plot, we can conclude that the share of respondents expecting their lives to improve did not increase consistently with education. Although most respondents in every group expect life improvement, there are also a meaningful minority who expect their lives to stay the same or get worse in each group.</p>
 </section>
 <section id="relationship-between-future-prospects-and-resilience-by-education-level" class="level2">
 <h2 class="anchored" data-anchor-id="relationship-between-future-prospects-and-resilience-by-education-level">Relationship between Future Prospects and Resilience by Education Level</h2>
@@ -457,10 +538,79 @@ Wellbeing: Mean (SD)
 </div>
 </div>
 </div>
+<p>While Table 1 and Figures 1 to 4 addresses how each wellbeing measure varied across education levels, Figure 5 addresses the last part of our research question. It examines whether future prospects are related to resilience, and whether this relationship looked different across education levels. Each panel plots respondents’ resilience scores against their ladder change scores, with a fitted line summarizing the overall trend within that education group.</p>
+<p>Within most education levels, resilience showed little relationship with expected life improvement. The fitted lines are nearly flat for respondents without a high school diploma, with a high school diploma or GED, with some college experience, and with an associate degree, at roughly two ladder steps of expected improvement regardless of resilience. Among respondents with a bachelor’s degree, those with higher resilience expect slightly less improvement. Respondents with a graduate or professional degree are the exception: those with higher resilience tend to expect more improvement, from about 0.4 ladder steps at the lowest resilience scores to about 2.2 at the highest. Because the size of this group is rather small with only 138 respondents, this pattern may be shaped by a few individuals like a respondent with low resilience who expect a substantially worse future. Overall, we can conclude that resilience is not consistently associated with more optimistic expectations in our sample. This only noticeable positive relationship appears among the most educated respondents, suggesting that within this group, higher self-reported resilience tends to go along with a more optimistic view of the future.</p>
 </section>
+</section>
+<section id="discussion" class="level1">
+<h1>Discussion</h1>
+<p>((Well that data didn’t say much did it? Hmm, what could this mean and why??)) ((Limitations: smaller sample size, smaller age range and connection to the educational achievement w/i this group))</p>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="references" class="level1 unnumbered">
+
+
 </section>
 
-</main>
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-araki" class="csl-entry" role="listitem">
+Araki, S. (2022). Does education make people happy? Spotlighting the overlooked societal condition. <em>Journal of Happiness Studies</em>, <em>23</em>(2), 587–629. <a href="https://doi.org/10.1007/s10902-021-00416-y">https://doi.org/10.1007/s10902-021-00416-y</a>
+</div>
+<div id="ref-bagdziuniene" class="csl-entry" role="listitem">
+Bagdžiūnienė, D., Žukauskaitė, I., Bulotaitė, L., &amp; Sargautytė, R. (2025). Study and personal resources of university students’ academic resilience and the relationship with positive psychological outcomes. <em>Frontiers in Psychology</em>, <em>16</em>, 1517359. <a href="https://doi.org/10.3389/fpsyg.2025.1517359">https://doi.org/10.3389/fpsyg.2025.1517359</a>
+</div>
+<div id="ref-rio" class="csl-entry" role="listitem">
+Chan, C., Leeper, T. J., Becker, J., &amp; Schoch, D. (2023). <em>Rio: A swiss-army knife for data file i/o</em>. <a href="https://cran.r-project.org/package=rio">https://cran.r-project.org/package=rio</a>
+</div>
+<div id="ref-tekin" class="csl-entry" role="listitem">
+Erduran Tekin, Ö. (2026). The mediating role of psychological resilience in the relationship of adverse childhood experiences with academic achievement. <em>Psychological Reports</em>, <em>129</em>(4), 3142–3164. <a href="https://doi.org/10.1177/00332941241282250">https://doi.org/10.1177/00332941241282250</a>
+</div>
+<div id="ref-gallup" class="csl-entry" role="listitem">
+Gallup, &amp; Lumina Foundation. (2023). <em>Education for what?</em> Gallup; Lumina Foundation. <a href="https://www.gallup.com/education/">https://www.gallup.com/education/</a>
+</div>
+<div id="ref-huppert" class="csl-entry" role="listitem">
+Huppert, F. A. (2009). Psychological well-being: Evidence regarding its causes and consequences. <em>Applied Psychology: Health and Well-Being</em>, <em>1</em>(2), 137–164. <a href="https://doi.org/10.1111/j.1758-0854.2009.01008.x">https://doi.org/10.1111/j.1758-0854.2009.01008.x</a>
+</div>
+<div id="ref-kvintova" class="csl-entry" role="listitem">
+Kvintová, J., Lacková, L., Liu, H., Váchová, L., Potmesil, M., Růžičková, V., Kopecký, K., &amp; Regec, V. (2026). Resilience displays similar associative patterns with academic achievement regardless of the personality and mental health profile of future teachers. <em>BMC Psychology</em>, <em>14</em>(1), 163. <a href="https://doi.org/10.1186/s40359-025-03697-7">https://doi.org/10.1186/s40359-025-03697-7</a>
+</div>
+<div id="ref-lee" class="csl-entry" role="listitem">
+Lee, K. S., &amp; Yang, Y. (2022). Educational attainment and emotional well-being in adolescence and adulthood. <em>SSM - Mental Health</em>, <em>2</em>, 100138. <a href="https://doi.org/10.1016/j.ssmmh.2022.100138">https://doi.org/10.1016/j.ssmmh.2022.100138</a>
+</div>
+<div id="ref-monnatdata" class="csl-entry" role="listitem">
+Monnat, S. M., &amp; Gutin, I. (2025a). <em>National wellbeing survey (NWS), 2024 methodology report</em>. Syracuse University Lerner Center for Public Health Promotion; Population Health. <a href="https://www.maxwell.syr.edu/docs/default-source/research/lerner/national-wellbeing-survey-wave-4-2024-methodology-report.pdf">https://www.maxwell.syr.edu/docs/default-source/research/lerner/national-wellbeing-survey-wave-4-2024-methodology-report.pdf</a>
+</div>
+<div id="ref-monnat2025" class="csl-entry" role="listitem">
+Monnat, S. M., &amp; Gutin, I. (2025b). <em>National wellbeing survey (NWS), 2025 methodology report</em>. Syracuse University Lerner Center for Public Health Promotion; Population Health. <a href="https://www.maxwell.syr.edu/docs/default-source/research/lerner/national-wellbeing-survey-wave-5-2025-methodology-report.pdf">https://www.maxwell.syr.edu/docs/default-source/research/lerner/national-wellbeing-survey-wave-5-2025-methodology-report.pdf</a>
+</div>
+<div id="ref-here" class="csl-entry" role="listitem">
+Müller, K. (2025). <em>Here: A simpler way to find your files</em>. <a href="https://CRAN.R-project.org/package=here">https://CRAN.R-project.org/package=here</a>
+</div>
+<div id="ref-oskrochi" class="csl-entry" role="listitem">
+Oskrochi, G., Oskrochi, Y., &amp; Eskrootchi, R. (2026). Factors associated with psychological wellbeing, is education one of them? <em>PLOS ONE</em>, <em>21</em>(2), e0340820. <a href="https://doi.org/10.1371/journal.pone.0340820">https://doi.org/10.1371/journal.pone.0340820</a>
+</div>
+<div id="ref-R" class="csl-entry" role="listitem">
+R Core Team. (2024). <em>R: A language and environment for statistical computing</em>. R Foundation for Statistical Computing. <a href="https://www.R-project.org/">https://www.R-project.org/</a>
+</div>
+<div id="ref-ryff" class="csl-entry" role="listitem">
+Ryff, C. D. (2013). Psychological well-being revisited: Advances in the science and practice of eudaimonia. <em>Psychotherapy and Psychosomatics</em>, <em>83</em>(1), 10–28. <a href="https://doi.org/10.1159/000353263">https://doi.org/10.1159/000353263</a>
+</div>
+<div id="ref-vespa" class="csl-entry" role="listitem">
+Vespa, J. (2017). <em>The changing economics and demographics of young adulthood: 1975–2016</em> (Nos. P20-579). U.S. Census Bureau. <a href="https://www.census.gov/library/publications/2017/demo/p20-579.html">https://www.census.gov/library/publications/2017/demo/p20-579.html</a>
+</div>
+<div id="ref-tidyverse" class="csl-entry" role="listitem">
+Wickham, H., Averick, M., Bryan, J., Chang, W., McGowan, L. D., François, R., Grolemund, G., Hayes, A., Henry, L., Hester, J., Kuhn, M., Pedersen, T. L., Miller, E., Bache, S. M., Müller, K., Ooms, J., Robinson, D., Seidel, D. P., Spinu, V., … Yutani, H. (2019). Welcome to the <span class="nocase">tidyverse</span>. <em>Journal of Open Source Software</em>, <em>4</em>(43), 1686. <a href="https://doi.org/10.21105/joss.01686">https://doi.org/10.21105/joss.01686</a>
+</div>
+<div id="ref-willroth" class="csl-entry" role="listitem">
+Willroth, E. C. (2023). The benefits and challenges of a unifying conceptual framework for well-being constructs. <em>Affective Science</em>, <em>4</em>(1), 41–44. <a href="https://doi.org/10.1007/s42761-022-00152-3">https://doi.org/10.1007/s42761-022-00152-3</a>
+</div>
+<div id="ref-knitr" class="csl-entry" role="listitem">
+Xie, Y. (2024). <em>Knitr: A general-purpose package for dynamic report generation in r</em>. <a href="https://yihui.org/knitr/">https://yihui.org/knitr/</a>
+</div>
+<div id="ref-kableExtra" class="csl-entry" role="listitem">
+Zhu, H. (2026). <em>kableExtra: Construct complex table with ’kable’ and pipe syntax</em>. <a href="https://CRAN.R-project.org/package=kableExtra">https://CRAN.R-project.org/package=kableExtra</a>
+</div>
+</div></section></div></main>
 <!-- /main column -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
